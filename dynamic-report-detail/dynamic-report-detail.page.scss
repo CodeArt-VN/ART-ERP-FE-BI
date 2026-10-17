@@ -28,3 +28,35 @@ app-report-chart {
 	min-width: 150px;
 	max-width: 50vw;
 }
+
+// Wide report tables break out of --grid-ll and center in the content area.
+// Free space on the left is absorbed by auto margins (centered). When the table
+// is wider than the content area, auto margins collapse to 0 and safe center
+// falls back to start, so the first columns stay visible and scroll to the right.
+.report-table-stage {
+	position: relative;
+	z-index: 0;
+
+	&:has(> app-data-table:not(.is-empty)) {
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-start;
+		justify-content: safe center;
+		align-items: flex-start;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		min-width: 0;
+		padding-inline: 16px;
+
+		> app-data-table {
+			flex: 0 0 auto;
+			// Preferred width stays inside --grid-ll. min-width:min-content lets the
+			// table grow past that when columns need it; it does not stretch to the page.
+			width: min(100%, calc(var(--grid-ll) - 32px));
+			min-width: min-content;
+			margin-inline: auto;
+		}
+	}
+}
