@@ -27,6 +27,11 @@
 						(change)="saveChange()"
 					></app-form-control>
 					<app-form-control [field]="{id:'Remark', type : 'textarea', form : formGroup }" (change)="saveChange()"></app-form-control>
+					<app-form-control
+						*ngIf="pageConfig.canEdit"
+						[field]="{ id: 'UseGlobalTimeFrame', label: 'Use global time frame', type: 'checkbox', form: formGroup }"
+						(change)="onToggleUseGlobalTimeFrame()"
+					></app-form-control>
 					<ng-container *ngIf="item.Id">
 						<app-form-control [field]="{id:'CreatedBy', label: 'Created by', form : formGroup }"></app-form-control>
 						<app-form-control [field]="{id:'CreatedDate', type : 'span-datetime', label: 'Created date', form : formGroup }"></app-form-control>
@@ -41,6 +46,23 @@
 	<div class="ion-padding" *ngIf="!pageConfig.showSpinner">
 		<app-page-title [icon]="formGroup.get('Icon').value" [color]="formGroup.get('Color').value" [title]="formGroup.get('Name').value" [remark]="formGroup.get('Remark').value">
 		</app-page-title>
+		<form
+			class="dashboard-global-timeframe"
+			*ngIf="item?.Config?.UseGlobalTimeFrame && globalTimeForm"
+			[formGroup]="globalTimeForm"
+			(submit)="$event.preventDefault()"
+		>
+			<app-input-control
+				[field]="{
+					id: 'From',
+					secondaryId: 'To',
+					type: 'time-frame',
+					label: 'Time range',
+					form: $any(globalTimeForm.controls.TimeFrame),
+				}"
+				(change)="onGlobalTimeRangeChange()"
+			></app-input-control>
+		</form>
 	</div>
 	<app-page-message
 		[itemsLength]="items.length"
@@ -74,6 +96,8 @@
 					viewMode="dashboard"
 					[reportId]="i.IDReport"
 					[gridItem]="i"
+					[useGlobalTimeFrame]="useGlobalTimeFrame"
+					[dashboardTimeFrame]="dashboardTimeFrame"
 					(delete)="removeItem(i)"
 					(openReport)="onOpenReport($event)"
 					(widgetConfigChange)="onWidgetConfigChange($event)"

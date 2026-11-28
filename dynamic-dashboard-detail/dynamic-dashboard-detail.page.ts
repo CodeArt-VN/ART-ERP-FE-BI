@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Type, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
 import { BIReport } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
@@ -27,6 +27,12 @@ export class DynamicDashboardDetailPage extends PageBase {
 	isAddReportModalOpen = false;
 	groupList;
 	reportSearchKeyword = '';
+
+	/** Mirror of item.Config.UseGlobalTimeFrame — stable Input for widgets. */
+	useGlobalTimeFrame = false;
+	/** Mirror of item.Config.TimeFrame — new object refs when changed so child setters fire. */
+	dashboardTimeFrame: any = null;
+	globalTimeForm: FormGroup;
 
 	constructor(
 		public pageProvider: BI_DashboardProvider,
@@ -88,6 +94,9 @@ export class DynamicDashboardDetailPage extends PageBase {
 			MaxCols: new FormControl({ value: '', disabled: false }),
 			MinRows: new FormControl({ value: '', disabled: false }),
 			MaxRows: new FormControl({ value: '', disabled: false }),
+
+			/** UI-only — stored in item.Config, not a BI_Dashboard column. */
+			UseGlobalTimeFrame: [false],
 		});
 	}
 
@@ -158,14 +167,21 @@ export class DynamicDashboardDetailPage extends PageBase {
 		if (!this.item.Config) {
 			this.item.Config = {
 				Layout: [
-					{ Code: 'xs', Name: 'Mobile S', Value: 320, Cols: 2, Active: true, RowHeight: 380 },
-					{ Code: 'sm', Name: 'Mobile L', Value: 576, Cols: 4, Active: true, RowHeight: 380 },
-					{ Code: 'md', Name: 'Tablet', Value: 768, Cols: 6, Active: true, RowHeight: 380 },
-					{ Code: 'lg', Name: 'Laptop', Value: 992, Cols: 8, Active: true, RowHeight: 380 },
-					{ Code: 'xl', Name: 'Desktop', Value: 1200, Cols: 12, Active: true, RowHeight: 380 },
+					{ Code: 'xs', Name: 'Mobile S', Value: 320, Cols: 2, Active: true, RowHeight: 190 },
+					{ Code: 'sm', Name: 'Mobile L', Value: 576, Cols: 4, Active: true, RowHeight: 190 },
+					{ Code: 'md', Name: 'Tablet', Value: 768, Cols: 6, Active: true, RowHeight: 190 },
+					{ Code: 'lg', Name: 'Laptop', Value: 992, Cols: 8, Active: true, RowHeight: 190 },
+					{ Code: 'xl', Name: 'Desktop', Value: 1200, Cols: 12, Active: true, RowHeight: 190 },
 				],
 			};
 		} else this.item.Config = JSON.parse(this.item.Config);
+		// Migrate legacy row height 380 → half (190)
+		(this.item.Config?.Layout || []).forEach((l: any) => {
+			if (l?.RowHeight === 380) {
+				l.RowHeight = 190;
+			}
+		});
+		this.ensureDashboardTimeFrameConfig();
 		if (this.item?.Id) {
 			this.dashboardDetailProvider
 				.read({ IdDashboard: this.id })
@@ -179,7 +195,7 @@ export class DynamicDashboardDetailPage extends PageBase {
 								Type: i.Type,
 								IDDashboard: i.IDDashboard,
 
-								Config: i.Config == null ? this.newWidgetConfig() : JSON.parse(i.Config),
+								Config: this.normalizeWidgetConfig(i.Config == null ? this.newWidgetConfig() : JSON.parse(i.Config)),
 							};
 						});
 					}
@@ -402,7 +418,7 @@ export class DynamicDashboardDetailPage extends PageBase {
 			},
 			swap: true,
 
-			fixedRowHeight: 380, //162,
+			fixedRowHeight: 190,
 
 			minCols: 12,
 			maxCols: 12,
@@ -449,7 +465,7 @@ export class DynamicDashboardDetailPage extends PageBase {
 			x: null,
 			y: null,
 			cols: 2,
-			rows: 1,
+			rows: 2,
 			IDReport: report.Id,
 			Id: 0,
 			Type: 'Report',
@@ -466,18 +482,135 @@ export class DynamicDashboardDetailPage extends PageBase {
 
 	newWidgetConfig() {
 		return {
-			Type: 'Chart', //Chart, Data table, Summary card
-			ChartDimension: '', //Data to draw chart
-			SummaryCards: [], //Show statistics
+			Type: 'Chart', // Chart | Summary card | Data table | Card
+			ChartDimension: '',
+			SummaryCards: [],
+			UseOwnTimeFrame: false,
+			// Accent omitted = default glass (edit mode must see grid through widget)
+			// Card options ShowDelta / Visual set when Type becomes Card
 
 			Layout: {
-				// Layout config
-				sm: { x: null, y: null, cols: 1, rows: 1 },
-				md: { x: null, y: null, cols: 1, rows: 1 },
-				lg: { x: null, y: null, cols: 1, rows: 1 },
-				xl: { x: null, y: null, cols: 1, rows: 1 },
+				// Layout config — pin default height = 2 blocks
+				sm: { x: null, y: null, cols: 1, rows: 2 },
+				md: { x: null, y: null, cols: 1, rows: 2 },
+				lg: { x: null, y: null, cols: 1, rows: 2 },
+				xl: { x: null, y: null, cols: 1, rows: 2 },
 			},
 		};
+	}
+
+	/** Legacy KPI tile / Skin → current Type model (mirrors report-chart.normalizeWidgetConfig). */
+	normalizeWidgetConfig(cfg: any) {
+		if (!cfg) {
+			return this.newWidgetConfig();
+		}
+		if (cfg.Type === 'KPI tile') {
+			cfg.Type = 'Chart';
+		}
+		delete cfg.Skin;
+		if (cfg.Type === 'Card') {
+			cfg.ShowDelta = cfg.ShowDelta === true;
+			cfg.Visual = cfg.Visual === true || cfg.Visual === 'sparkline' || cfg.Visual === 'bars';
+		} else {
+			delete cfg.Visual;
+			delete cfg.ShowDelta;
+		}
+		if (cfg.Accent && typeof cfg.Accent === 'object' && !cfg.Accent.Color) {
+			delete cfg.Accent;
+		}
+		cfg.UseOwnTimeFrame = cfg.UseOwnTimeFrame === true;
+		return cfg;
+	}
+
+	/** Default UseGlobalTimeFrame / TimeFrame on dashboard Config + build global form. */
+	ensureDashboardTimeFrameConfig() {
+		if (!this.item?.Config) {
+			return;
+		}
+		if (this.item.Config.UseGlobalTimeFrame == null) {
+			this.item.Config.UseGlobalTimeFrame = false;
+		}
+		if (!this.item.Config.TimeFrame) {
+			this.item.Config.TimeFrame = JSON.parse(JSON.stringify(this.rpt.globalOptions.TimeFrame));
+		}
+		this.useGlobalTimeFrame = !!this.item.Config.UseGlobalTimeFrame;
+		this.dashboardTimeFrame = this.cloneTimeFrame(this.item.Config.TimeFrame);
+		this.formGroup.get('UseGlobalTimeFrame')?.setValue(this.useGlobalTimeFrame, { emitEvent: false });
+		this.formGroup.get('UseGlobalTimeFrame')?.markAsPristine();
+		this.buildGlobalTimeForm();
+	}
+
+	cloneTimeFrame(tf: any) {
+		return tf ? JSON.parse(JSON.stringify(tf)) : null;
+	}
+
+	buildGlobalTimeForm() {
+		const c = this.item?.Config?.TimeFrame || this.rpt.globalOptions.TimeFrame;
+		this.globalTimeForm = this.formBuilder.group({
+			TimeFrame: this.formBuilder.group({
+				From: this.formBuilder.group({
+					Type: [c?.From?.Type],
+					IsPastDate: [c?.From?.IsPastDate],
+					Period: [c?.From?.Period],
+					Amount: [c?.From?.Amount],
+					Value: [c?.From?.Value],
+				}),
+				To: this.formBuilder.group({
+					Type: [c?.To?.Type],
+					IsPastDate: [c?.To?.IsPastDate],
+					Period: [c?.To?.Period],
+					Amount: [c?.To?.Amount],
+					Value: [c?.To?.Value],
+				}),
+			}),
+		});
+	}
+
+	onToggleUseGlobalTimeFrame() {
+		const next = !!this.formGroup.get('UseGlobalTimeFrame')?.value;
+		if (!this.item.Config) {
+			this.item.Config = { Layout: [] };
+		}
+		this.item.Config.UseGlobalTimeFrame = next;
+		this.useGlobalTimeFrame = next;
+		if (next && !this.item.Config.TimeFrame) {
+			this.item.Config.TimeFrame = JSON.parse(JSON.stringify(this.rpt.globalOptions.TimeFrame));
+			this.buildGlobalTimeForm();
+		}
+		this.dashboardTimeFrame = this.cloneTimeFrame(this.item.Config.TimeFrame);
+		this.formGroup.get('UseGlobalTimeFrame')?.markAsPristine();
+		if (this.pageConfig.canEdit && this.item.Id) {
+			this.persistDashboardConfig();
+		}
+	}
+
+	onGlobalTimeRangeChange() {
+		if (!this.globalTimeForm || !this.item?.Config) {
+			return;
+		}
+		const tf = this.globalTimeForm.getRawValue().TimeFrame;
+		this.item.Config.TimeFrame = tf;
+		this.dashboardTimeFrame = this.cloneTimeFrame(tf);
+		if (this.pageConfig.canEdit && this.item.Id) {
+			this.persistDashboardConfig();
+		}
+	}
+
+	persistDashboardConfig() {
+		if (!this.item?.Id) {
+			return Promise.resolve(null);
+		}
+		return this.pageProvider
+			.save({ Id: this.item.Id, Config: JSON.stringify(this.item.Config) })
+			.then((resp) => {
+				this.env.showMessage('Saving completed!', 'success');
+				return resp;
+			})
+			.catch((err) => {
+				this.env.showMessage('Cannot save, please try again', 'danger');
+				console.log(err);
+				throw err;
+			});
 	}
 
 	onOpenReport(ev) {
@@ -504,6 +637,8 @@ export class DynamicDashboardDetailPage extends PageBase {
 	}
 
 	async saveChange(publishEventCode?: any) {
+		// Config-only UI flag — never submit as BI_Dashboard column.
+		this.formGroup.get('UseGlobalTimeFrame')?.markAsPristine();
 		return this.saveChange2(publishEventCode);
 	}
 }
