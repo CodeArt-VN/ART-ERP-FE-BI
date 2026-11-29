@@ -124,3 +124,14 @@ gridster {
 ion-content.scrollx::part(scroll) {
 	overflow-x: auto !important;
 }
+
+/* Pin-report sheet: list must scroll inside current breakpoint (expandToScroll=false). */
+ion-modal.pin-report-modal {
+	--height: 100%;
+}
+
+.pin-report-modal-content {
+	ion-list {
+		padding-bottom: 24px;
+	}
+}
