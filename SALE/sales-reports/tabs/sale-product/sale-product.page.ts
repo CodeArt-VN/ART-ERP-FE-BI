@@ -1,3 +1,4 @@
+import { SALE_OrderService } from 'src/app/pages/SALE/.services/sale-order.service';
 import { Component, ViewChild } from '@angular/core';
 import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -5,7 +6,6 @@ import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
 import { lib } from 'src/app/services/static/global-functions';
 import { CustomService } from 'src/app/services/custom/custom.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
 
 @Component({
@@ -21,7 +21,7 @@ export class SaleProductPage extends PageBase {
 	@ViewChild('chartName') chartName;
 
 	constructor(
-		public pageProvider: CommonService,
+		public pageProvider: SALE_OrderService,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
 		public loadingController: LoadingController,
@@ -100,9 +100,7 @@ export class SaleProductPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider
-					.connect('GET', ApiSetting.apiDomain('SALE/Order/SaleProductReport/'), this.reportQuery)
-					.toPromise()
+				this.pageProvider.saleProductReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -276,17 +274,7 @@ export class SaleProductPage extends PageBase {
 	}
 
 	exportSaleProductReport() {
-		let apiPath = {
-			getExport: {
-				method: 'GET',
-				url: function () {
-					return ApiSetting.apiDomain('SALE/Order/ExportSaleProductReport/');
-				},
-			},
-		};
-
-		this.pageProvider
-			.export(apiPath, this.reportQuery)
+		this.pageProvider.exportSaleProductReport(this.reportQuery)
 			.then((response: any) => {
 				this.downloadURLContent(response);
 			})

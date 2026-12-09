@@ -5,8 +5,8 @@ import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { CustomService } from 'src/app/services/custom/custom.service';
 import { ReportService } from 'src/app/services/custom/report.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { lib } from 'src/app/services/static/global-functions';
+import { SALE_OrderService } from 'src/app/pages/SALE/.services/sale-order.service';
 import { BRA_BranchProvider } from 'src/app/services/static/services.service';
 import { PopoverPage } from '../../../SYS/popover/popover.page';
 
@@ -189,6 +189,7 @@ export class SaleSummaryMobilePage extends PageBase {
 
 	constructor(
 		public pageProvider: CustomService,
+		public saleOrderService: SALE_OrderService,
 		public branchProvider: BRA_BranchProvider,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
@@ -283,9 +284,8 @@ export class SaleSummaryMobilePage extends PageBase {
 
 	readSaleProductData() {
 		this.submitAttempt = true;
-		this.pageProvider.commonService
-			.connect('GET', ApiSetting.apiDomain('SALE/Order/SaleProductReport/'), this.reportQuery)
-			.toPromise()
+		this.saleOrderService
+			.saleProductReport(this.reportQuery)
 			.then((resp: any) => {
 				this.submitAttempt = false;
 				this.buildProductReport(resp);
@@ -404,9 +404,8 @@ export class SaleSummaryMobilePage extends PageBase {
 
 	readSaleOrderData() {
 		this.submitAttempt = true;
-		this.pageProvider.commonService
-			.connect('GET', ApiSetting.apiDomain('SALE/Order/SaleOrderReport/'), this.reportQuery)
-			.toPromise()
+		this.saleOrderService
+			.saleOrderReport(this.reportQuery)
 			.then((resp: any) => {
 				this.submitAttempt = false;
 				this.buildSaleOrderReport(resp);

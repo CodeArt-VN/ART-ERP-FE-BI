@@ -4,7 +4,7 @@ import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { AC_CaseProvider, BI_HRM_PayrollPerBranchProvider } from 'src/app/services/static/services.service';
 import { Location } from '@angular/common';
-import { environment } from 'src/environments/environment';
+import { BI_HRM_PayrollSyncService } from '../../.services/bi-hrm-payroll-sync.service';
 import { lib } from 'src/app/services/static/global-functions';
 
 @Component({
@@ -25,6 +25,7 @@ export class BranchPayrollReportPage extends PageBase {
 
 	constructor(
 		public pageProvider: BI_HRM_PayrollPerBranchProvider,
+		public payrollSyncService: BI_HRM_PayrollSyncService,
 		public caseProvider: AC_CaseProvider,
 		public modalController: ModalController,
 		public popoverCtrl: PopoverController,
@@ -90,12 +91,11 @@ export class BranchPayrollReportPage extends PageBase {
 		this.env
 			.showLoading(
 				'Please wait for a few moments',
-				this.pageProvider.commonService
-					.connect('GET', environment.appDomain + 'api/JOBS/SyncHRPayrollPerBranch', {
+				this.payrollSyncService
+					.syncHRPayrollPerBranch({
 						Month: this.selectedCycle.Month,
 						Year: this.selectedCycle.Year,
 					})
-					.toPromise()
 			)
 			.then((resp) => {
 				this.refresh();
@@ -107,12 +107,11 @@ export class BranchPayrollReportPage extends PageBase {
 		this.env
 			.showLoading(
 				'Please wait for a few moments',
-				this.pageProvider.commonService
-					.connect('GET', environment.appDomain + 'api/JOBS/SyncHRPayrollPerBranchToSAP', {
+				this.payrollSyncService
+					.syncHRPayrollPerBranchToSAP({
 						Month: this.selectedCycle.Month,
 						Year: this.selectedCycle.Year,
 					})
-					.toPromise()
 			)
 			.then((resp) => {
 				this.env.showMessage('Synchronization completed');

@@ -1,10 +1,10 @@
+import { PURCHASE_OrderService } from 'src/app/pages/PURCHASE/.services/purchase-order.service';
 import { Component, ViewChild } from '@angular/core';
 import { ActionSheetController, AlertController, LoadingController, NavController } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
 import { lib } from 'src/app/services/static/global-functions';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
 
 @Component({
@@ -20,7 +20,7 @@ export class PurchaseProductPage extends PageBase {
 	@ViewChild('chartName') chartName;
 
 	constructor(
-		public pageProvider: CommonService,
+		public pageProvider: PURCHASE_OrderService,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
 		public loadingController: LoadingController,
@@ -96,9 +96,7 @@ export class PurchaseProductPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider
-					.connect('GET', ApiSetting.apiDomain('PURCHASE/Order/PurchaseProductReport/'), this.reportQuery)
-					.toPromise()
+				this.pageProvider.purchaseProductReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -250,17 +248,7 @@ export class PurchaseProductPage extends PageBase {
 	}
 
 	ExportPurchaseOutletReport() {
-		let apiPath = {
-			getExport: {
-				method: 'GET',
-				url: function () {
-					return ApiSetting.apiDomain('PURCHASE/Order/ExportPurchaseOutletReport/');
-				},
-			},
-		};
-
-		this.pageProvider
-			.export(apiPath, this.reportQuery)
+		this.pageProvider.exportPurchaseOutletReport(this.reportQuery)
 			.then((response: any) => {
 				this.downloadURLContent(response);
 			})

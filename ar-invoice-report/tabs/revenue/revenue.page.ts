@@ -1,11 +1,11 @@
 import { Component, ViewChild } from '@angular/core';
+import { AC_ARInvoiceService } from 'src/app/pages/ACCOUNTANT/.services/ac-ar-invoice.service';
 import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
 import { lib } from 'src/app/services/static/global-functions';
 import { CustomService } from 'src/app/services/custom/custom.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
 
 @Component({
@@ -21,7 +21,7 @@ export class RevenuePage extends PageBase {
 	@ViewChild('chartName') chartName;
 
 	constructor(
-		public pageProvider: CommonService,
+		public pageProvider: AC_ARInvoiceService,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
 		public loadingController: LoadingController,
@@ -82,12 +82,7 @@ export class RevenuePage extends PageBase {
 		}
 
 		this.submitAttempt = true;
-		let apiPath = {
-			method: 'GET',
-			url: function () {
-				return ApiSetting.apiDomain('AC/ARInvoice/ARInvoiceReport');
-			},
-		};
+		
 
 		this.loadingController
 			.create({
@@ -97,9 +92,7 @@ export class RevenuePage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider
-					.connect(apiPath.method, apiPath.url(), this.reportQuery)
-					.toPromise()
+				this.pageProvider.arInvoiceReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -170,15 +163,6 @@ export class RevenuePage extends PageBase {
 	}
 
 	exportInvoiceReport() {
-		let apiPath = {
-			getExport: {
-				method: 'GET',
-				url: function () {
-					return ApiSetting.apiDomain('AC/ARInvoice/Export');
-				},
-			},
-		};
-
 		this.loadingController
 			.create({
 				cssClass: 'my-custom-class',
@@ -186,8 +170,7 @@ export class RevenuePage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider
-					.export(apiPath, this.reportQuery)
+				this.pageProvider.exportARInvoiceReport(this.reportQuery)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();

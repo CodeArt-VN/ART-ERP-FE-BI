@@ -1,11 +1,11 @@
 import { Component, ViewChild } from '@angular/core';
+import { SALE_OrderService } from 'src/app/pages/SALE/.services/sale-order.service';
 import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
 import { lib } from 'src/app/services/static/global-functions';
 import { CustomService } from 'src/app/services/custom/custom.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
 
 @Component({
@@ -19,7 +19,7 @@ export class SaleOutletPage extends PageBase {
 	reportQuery: any = {};
 
 	constructor(
-		public pageProvider: CommonService,
+		public pageProvider: SALE_OrderService,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
 		public loadingController: LoadingController,
@@ -83,12 +83,7 @@ export class SaleOutletPage extends PageBase {
 		}
 
 		this.submitAttempt = true;
-		let apiPath = {
-			method: 'GET',
-			url: function () {
-				return ApiSetting.apiDomain('SALE/Order/SaleOutletReport/');
-			},
-		};
+		
 
 		this.loadingController
 			.create({
@@ -98,9 +93,7 @@ export class SaleOutletPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider
-					.connect(apiPath.method, apiPath.url(), this.reportQuery)
-					.toPromise()
+				this.pageProvider.saleOutletReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -240,15 +233,6 @@ export class SaleOutletPage extends PageBase {
 	}
 
 	exportSaleOutletReport() {
-		let apiPath = {
-			getExport: {
-				method: 'GET',
-				url: function () {
-					return ApiSetting.apiDomain('SALE/Order/ExportSaleOutletReport/');
-				},
-			},
-		};
-
 		this.loadingController
 			.create({
 				cssClass: 'my-custom-class',
@@ -256,8 +240,7 @@ export class SaleOutletPage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider
-					.export(apiPath, this.reportQuery)
+				this.pageProvider.exportSaleOutletReport(this.reportQuery)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();

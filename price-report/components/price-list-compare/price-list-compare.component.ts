@@ -1,11 +1,11 @@
 import { Component, ChangeDetectorRef, Input, Output, EventEmitter } from '@angular/core';
+import { WMS_PriceListService } from 'src/app/pages/WMS/.services/wms-price-list.service';
 import { FormBuilder, FormGroup, Validators, FormControl, FormArray } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AlertController, LoadingController, PopoverController, NavController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { CommonService } from 'src/app/services/core/common.service';
 import { EnvService } from 'src/app/services/core/env.service';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { lib } from 'src/app/services/static/global-functions';
 
 @Component({
@@ -39,6 +39,7 @@ export class PriceListCompareComponent extends PageBase {
 
 	constructor(
 		public pageProvider: CommonService,
+		public priceListService: WMS_PriceListService,
 		public env: EnvService,
 		public route: ActivatedRoute,
 		public alertCtrl: AlertController,
@@ -53,18 +54,11 @@ export class PriceListCompareComponent extends PageBase {
 	preLoadData(event) {}
 
 	loadData(event) {
-		let apiPath = {
-			method: 'GET',
-			url: function () {
-				return ApiSetting.apiDomain('WMS/PriceList/PriceListCompareReport/');
-			},
-		};
+		
 
 		if (this.pageProvider && !this.pageConfig.isEndOfData) {
 			if (event == 'search') {
-				this.pageProvider
-					.connect(apiPath.method, apiPath.url(), this.query)
-					.toPromise()
+				this.priceListService.priceListCompareReport(this.query)
 					.then((result: any) => {
 						if (result.length == 0 || result.length < this.query.Take) {
 							this.pageConfig.isEndOfData = true;
@@ -74,10 +68,7 @@ export class PriceListCompareComponent extends PageBase {
 					});
 			} else {
 				this.query.Skip = this.items.length;
-				this.pageProvider
-					.connect(apiPath.method, apiPath.url(), this.query)
-					.toPromise()
-					.then((result: any) => {
+				this.priceListService.priceListCompareReport(this.query).then((result: any) => {
 						if (result.length == 0 || result.length < this.query.Take) {
 							this.pageConfig.isEndOfData = true;
 						}

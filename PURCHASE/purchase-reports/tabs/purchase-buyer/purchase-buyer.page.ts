@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { PURCHASE_OrderService } from 'src/app/pages/PURCHASE/.services/purchase-order.service';
 import { ActionSheetController, AlertController, LoadingController, NavController, Platform } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
 import { lib } from 'src/app/services/static/global-functions';
-import { ApiSetting } from 'src/app/services/static/api-setting';
 import { CommonService } from 'src/app/services/core/common.service';
 
 @Component({
@@ -18,7 +18,7 @@ export class PurchaseBuyerPage extends PageBase {
 	reportQuery: any = {};
 
 	constructor(
-		public pageProvider: CommonService,
+		public pageProvider: PURCHASE_OrderService,
 		public actionSheetController: ActionSheetController,
 		public alertCtrl: AlertController,
 		public loadingController: LoadingController,
@@ -79,12 +79,7 @@ export class PurchaseBuyerPage extends PageBase {
 		}
 
 		this.submitAttempt = true;
-		let apiPath = {
-			method: 'GET',
-			url: function () {
-				return ApiSetting.apiDomain('PURCHASE/Order/PurchaseBuyerReport/');
-			},
-		};
+		
 
 		this.loadingController
 			.create({
@@ -94,9 +89,7 @@ export class PurchaseBuyerPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider
-					.connect(apiPath.method, apiPath.url(), this.reportQuery)
-					.toPromise()
+				this.pageProvider.purchaseBuyerReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -170,15 +163,6 @@ export class PurchaseBuyerPage extends PageBase {
 	}
 
 	ExportPurchaseOutletReport() {
-		let apiPath = {
-			getExport: {
-				method: 'GET',
-				url: function () {
-					return ApiSetting.apiDomain('PURCHASE/Order/ExportPurchaseOutletReport/');
-				},
-			},
-		};
-
 		this.loadingController
 			.create({
 				cssClass: 'my-custom-class',
@@ -186,8 +170,7 @@ export class PurchaseBuyerPage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider
-					.export(apiPath, this.reportQuery)
+				this.pageProvider.exportPurchaseOutletReport(this.reportQuery)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
