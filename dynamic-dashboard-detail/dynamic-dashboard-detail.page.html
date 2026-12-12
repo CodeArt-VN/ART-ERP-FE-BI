@@ -1,14 +1,23 @@
 <ion-header [translucent]="true">
 	<app-toolbar BackHref="dynamic-dashboard" [page]="this">
-		<ion-button (click)="toggleDesign()" *ngIf="options">
+		@if (options) {
+		<ion-button (click)="toggleDesign()">
 			<ion-icon slot="icon-only" [name]="options.draggable.enabled? 'color-palette': 'color-palette-outline'"></ion-icon>
 		</ion-button>
+		}
 	</app-toolbar>
 </ion-header>
 
-<ion-content id="dashboard" [fullscreen]="true" appScrollbarTheme [ngClass]="{'withFeature': pageConfig.isShowFeature, 'scrollx':options?.draggable?.enabled }">
-	<ion-fab *ngIf="pageConfig.isShowFeature && item" class="feature" vertical="top" [ngClass]="{'ion-hide-md-down': !pageConfig.isSubActive}" horizontal="end" slot="fixed">
-		<ion-accordion-group *ngIf="pageConfig.canEdit" [value]="'first'">
+<ion-content
+	id="dashboard"
+	[fullscreen]="true"
+	appScrollbarTheme
+	[ngClass]="{'withFeature': pageConfig.isShowFeature, 'scrollx':$safeNavigationMigration(options?.draggable?.enabled) }"
+>
+	@if (pageConfig.isShowFeature && item) {
+	<ion-fab class="feature" vertical="top" [ngClass]="{'ion-hide-md-down': !pageConfig.isSubActive}" horizontal="end" slot="fixed">
+		@if (pageConfig.canEdit) {
+		<ion-accordion-group [value]="'first'">
 			<ion-accordion value="first" style="background: transparent">
 				<ion-item slot="header" color="light">
 					<ion-label>{{'Report information' | translate}}</ion-label>
@@ -21,37 +30,35 @@
 						[field]="{id:'Icon', secondaryId: 'Color', label: 'Icon',  type : 'icon-color', form : formGroup }"
 						(change)="saveChange()"
 					></app-form-control>
+					@if (pageConfig.canEdit) {
 					<app-form-control
-						*ngIf="pageConfig.canEdit"
 						[field]="{id:'Type', type : 'ng-select', form : formGroup,  dataSource: groupList,  bindLabel: 'Name',  bindValue: 'Id' }"
 						(change)="saveChange()"
 					></app-form-control>
+					}
 					<app-form-control [field]="{id:'Remark', type : 'textarea', form : formGroup }" (change)="saveChange()"></app-form-control>
+					@if (pageConfig.canEdit) {
 					<app-form-control
-						*ngIf="pageConfig.canEdit"
 						[field]="{ id: 'UseGlobalTimeFrame', label: 'Use global time frame', type: 'checkbox', form: formGroup }"
 						(change)="onToggleUseGlobalTimeFrame()"
 					></app-form-control>
-					<ng-container *ngIf="item.Id">
-						<app-form-control [field]="{id:'CreatedBy', label: 'Created by', form : formGroup }"></app-form-control>
-						<app-form-control [field]="{id:'CreatedDate', type : 'span-datetime', label: 'Created date', form : formGroup }"></app-form-control>
-						<app-form-control [field]="{id:'ModifiedBy', label: 'Last modified by', form : formGroup }"></app-form-control>
-						<app-form-control [field]="{id:'ModifiedDate', type : 'span-datetime', label: 'Last modified date', form : formGroup }"></app-form-control>
-					</ng-container>
+					} @if (item.Id) {
+					<app-form-control [field]="{id:'CreatedBy', label: 'Created by', form : formGroup }"></app-form-control>
+					<app-form-control [field]="{id:'CreatedDate', type : 'span-datetime', label: 'Created date', form : formGroup }"></app-form-control>
+					<app-form-control [field]="{id:'ModifiedBy', label: 'Last modified by', form : formGroup }"></app-form-control>
+					<app-form-control [field]="{id:'ModifiedDate', type : 'span-datetime', label: 'Last modified date', form : formGroup }"></app-form-control>
+					}
 				</div>
 			</ion-accordion>
 		</ion-accordion-group>
+		}
 	</ion-fab>
-
-	<div class="ion-padding" *ngIf="!pageConfig.showSpinner">
+	} @if (!pageConfig.showSpinner) {
+	<div class="ion-padding">
 		<app-page-title [icon]="formGroup.get('Icon').value" [color]="formGroup.get('Color').value" [title]="formGroup.get('Name').value" [remark]="formGroup.get('Remark').value">
 		</app-page-title>
-		<form
-			class="dashboard-global-timeframe"
-			*ngIf="item?.Config?.UseGlobalTimeFrame && globalTimeForm"
-			[formGroup]="globalTimeForm"
-			(submit)="$event.preventDefault()"
-		>
+		@if (item?.Config?.UseGlobalTimeFrame && globalTimeForm) {
+		<form class="dashboard-global-timeframe" [formGroup]="globalTimeForm" (submit)="$event.preventDefault()">
 			<app-input-control
 				[field]="{
 					id: 'From',
@@ -63,34 +70,37 @@
 				(change)="onGlobalTimeRangeChange()"
 			></app-input-control>
 		</form>
+		}
 	</div>
-	<app-page-message
-		[itemsLength]="items.length"
-		[showSpinner]="pageConfig.showSpinner"
-		*ngIf="!isAddReportModalOpen"
-		message="No reports in this dashboard"
-		subMessage="Pin some reports to see them here"
-	>
+	} @if (!isAddReportModalOpen) {
+	<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner" message="No reports in this dashboard" subMessage="Pin some reports to see them here">
 		<hr />
-		<div class="c-control" *ngIf="pageConfig.canEdit">
+		@if (pageConfig.canEdit) {
+		<div class="c-control">
 			<ion-button size="small" (click)="showReportPicker()">
 				<ion-icon slot="start" name="pin"></ion-icon>
 				{{'Pin report' | translate}}
 			</ion-button>
 		</div>
+		}
 	</app-page-message>
-
-	<ion-toolbar color="primary" *ngIf="options?.draggable?.enabled">
+	} @if (options?.draggable?.enabled) {
+	<ion-toolbar color="primary">
 		<ion-segment scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView">
-			<ion-segment-button [value]="l" *ngFor="let l of item.Config?.Layout">
+			@for (l of item.Config?.Layout; track l) {
+			<ion-segment-button [value]="l">
 				<ion-label>{{l.Name | translate}}</ion-label>
 			</ion-segment-button>
+			}
 		</ion-segment>
 	</ion-toolbar>
+	}
 
 	<div id="grid-layout" style="margin: auto; overflow: visible">
-		<gridster [options]="options" *ngIf="items.length && pageConfig.showSpinner==false">
-			<gridster-item [item]="i" *ngFor="let i of items">
+		@if (items.length && pageConfig.showSpinner==false) {
+		<gridster [options]="options">
+			@for (i of items; track i) {
+			<gridster-item [item]="i">
 				<app-report-chart
 					class="fullfill"
 					viewMode="dashboard"
@@ -103,15 +113,19 @@
 					(widgetConfigChange)="onWidgetConfigChange($event)"
 				></app-report-chart>
 			</gridster-item>
+			}
 		</gridster>
+		}
 	</div>
 
-	<div class="ion-text-center" *ngIf="pageConfig.canEdit && items.length > 0">
+	@if (pageConfig.canEdit && items.length > 0) {
+	<div class="ion-text-center">
 		<ion-button size="small" (click)="showReportPicker()">
 			<ion-icon slot="start" name="pin"></ion-icon>
 			{{'Pin report' | translate}}
 		</ion-button>
 	</div>
+	}
 
 	<div class="ion-padding"></div>
 	<ion-modal
@@ -134,23 +148,22 @@
 					</ion-buttons>
 				</ion-toolbar>
 				<ion-toolbar>
-					<ion-searchbar
-						#reportSearch
-						placeholder="{{ 'Search' | translate }}"
-						[debounce]="300"
-						[(ngModel)]="reportSearchKeyword"
-					></ion-searchbar>
+					<ion-searchbar #reportSearch placeholder="{{ 'Search' | translate }}" [debounce]="300" [(ngModel)]="reportSearchKeyword"></ion-searchbar>
 				</ion-toolbar>
 			</ion-header>
 			<ion-content appScrollbarTheme [fullscreen]="true" class="pin-report-modal-content">
 				<ion-list lines="full">
-					<ion-item button detail="false" *ngFor="let r of rpt.items | searchNoAccent: { Name: reportSearchKeyword }" (click)="addItem(r)">
+					@for (r of rpt.items | searchNoAccent: { Name: reportSearchKeyword }; track r) {
+					<ion-item button detail="false" (click)="addItem(r)">
 						<ion-icon [color]="r.Color || 'primary'" [name]="r.Icon || 'stats-chart'" slot="start"></ion-icon>
 						<ion-label>
 							<h2>{{ r.Name }}</h2>
-							<p *ngIf="r.Remark">{{ r.Remark }}</p>
+							@if (r.Remark) {
+							<p>{{ r.Remark }}</p>
+							}
 						</ion-label>
 					</ion-item>
+					}
 				</ion-list>
 			</ion-content>
 		</ng-template>

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { CRM_ContactProvider, WMS_ItemGroupProvider, WMS_ItemProvider, WMS_PriceListProvider, WMS_PriceListVersionProvider } from 'src/app/services/static/services.service';
@@ -13,6 +13,7 @@ import { FormBuilder } from '@angular/forms';
 	selector: 'app-price-report',
 	templateUrl: 'price-report.page.html',
 	styleUrls: ['price-report.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PriceReportPage extends PageBase {

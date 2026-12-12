@@ -8,26 +8,32 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme class="left scrollx" [ngClass]="{withFeature: pageConfig.isShowFeature}" forceOverscroll="false">
-	<ion-fab *ngIf="pageConfig.isShowFeature" class="feature no-print" vertical="bottom" horizontal="start" slot="fixed" (scroll)="onFeaturePanelScroll($event)">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab class="feature no-print" vertical="bottom" horizontal="start" slot="fixed" (scroll)="onFeaturePanelScroll($event)">
 		<div id="order-detail-page" style="position: absolute"></div>
 		<app-page-message [itemsLength]="1" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-		<div *ngIf="pageConfig.showSpinner==false">
+		@if (pageConfig.showSpinner==false) {
+		<div>
 			<div>
 				<ion-list-header lines="full">
 					<ion-label color="dark">{{'Detail listing' | translate}}</ion-label>
 				</ion-list-header>
 				<ion-list lines="full">
-					<ion-item *ngFor="let i of optionGroup" [color]="segmentView == i.Code? 'primary': '' " button detail="true" class="clickable" (click)="loadNode(i)">
+					@for (i of optionGroup; track i) {
+					<ion-item [color]="segmentView == i.Code? 'primary': '' " button detail="true" class="clickable" (click)="loadNode(i)">
 						<ion-label class="ion-text-wrap">
 							<h3>{{i.Name}}</h3>
-							<p *ngIf="i.Remark">{{i.Remark}}</p>
+							@if (i.Remark) {
+							<p>{{i.Remark}}</p>
+							}
 						</ion-label>
 					</ion-item>
+					}
 				</ion-list>
 				<div class="ion-padding"></div>
 			</div>
-
-			<div *ngIf="segmentView == 'price-list-compare' ">
+			@if (segmentView == 'price-list-compare' ) {
+			<div>
 				<ion-list-header lines="full">
 					<ion-label color="dark">{{'Filter item' | translate}}</ion-label>
 				</ion-list-header>
@@ -55,7 +61,8 @@
 					</ion-button>
 				</ion-list-header>
 				<ion-list>
-					<ion-item lines="full" *ngFor="let i of items">
+					@for (i of items; track i) {
+					<ion-item lines="full">
 						<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="priceListSelectedChange(i)"></ion-checkbox>
 						<ion-label class="ion-text-wrap">
 							<ion-text>
@@ -63,11 +70,13 @@
 							</ion-text>
 						</ion-label>
 					</ion-item>
-					<ion-item lines="none" *ngIf="segmentView == 'price-list-compare' && isLoadingMorePriceLists">
+					} @if (segmentView == 'price-list-compare' && isLoadingMorePriceLists) {
+					<ion-item lines="none">
 						<ion-spinner slot="start" name="dots"></ion-spinner>
 						<ion-label>{{ 'Loading...' | translate }}</ion-label>
 					</ion-item>
-					<ion-item lines="full" *ngIf="selectedPriceList.length>1">
+					} @if (selectedPriceList.length>1) {
+					<ion-item lines="full">
 						<div class="c-control">
 							<label class="c-label" for="compareTo">{{'Compared to' | translate}}</label>
 							<ng-select
@@ -81,18 +90,21 @@
 								placeholder="{{'Select price list' | translate}}"
 							>
 								<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-									<div *ngIf="i">
+									@if (i) {
+									<div>
 										<div>
-											<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+											@for (l of i.levels; track l) {
+											<span>&nbsp;&nbsp;&nbsp;</span>
+											}
 											<span [ngOptionHighlight]="search">{{i.Name}}</span>
 										</div>
 									</div>
+									}
 								</ng-template>
 							</ng-select>
 						</div>
 					</ion-item>
-				
-
+					}
 				</ion-list>
 				<div class="ion-padding">
 					<div class="c-control">
@@ -100,8 +112,8 @@
 					</div>
 				</div>
 			</div>
-
-			<div *ngIf="segmentView == 'price-list-version-compare' ">
+			} @if (segmentView == 'price-list-version-compare' ) {
+			<div>
 				<ion-list-header lines="full">
 					<ion-label color="dark">{{'Select price list' | translate}}</ion-label>
 				</ion-list-header>
@@ -120,32 +132,40 @@
 								placeholder="{{'Select price list' | translate}}"
 							>
 								<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-									<div *ngIf="i">
+									@if (i) {
+									<div>
 										<div>
-											<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+											@for (l of i.levels; track l) {
+											<span>&nbsp;&nbsp;&nbsp;</span>
+											}
 											<span [ngOptionHighlight]="search">{{i.Name}}</span>
 										</div>
 									</div>
+									}
 								</ng-template>
 							</ng-select>
 						</div>
 					</ion-item>
-					<ion-item lines="full" *ngFor="let i of priceVersionList">
+					@for (i of priceVersionList; track i) {
+					<ion-item lines="full">
 						<ion-checkbox slot="start" [(ngModel)]="i.isChecked" (ionChange)="selectPriceListVersion()"></ion-checkbox>
 						<ion-label class="ion-text-wrap">
 							<ion-text>
 								<h3>{{i.Name}}</h3>
 							</ion-text>
-							<p *ngIf="i.AppliedDate">
+							@if (i.AppliedDate) {
+							<p>
 								<b>
 									<small>
 										<ion-text color="primary">{{'Applied date' | translate}}: {{i.AppliedDateText}}</ion-text>
 									</small>
 								</b>
 							</p>
+							}
 						</ion-label>
 					</ion-item>
-					<ion-item lines="full" *ngIf="selectedVersionList.length>1">
+					} @if (selectedVersionList.length>1) {
+					<ion-item lines="full">
 						<div class="c-control">
 							<label class="c-label" for="compareTo">{{'Compared to' | translate}}</label>
 							<ng-select
@@ -159,53 +179,52 @@
 								placeholder="{{'Select price list' | translate}}"
 							>
 								<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-									<div *ngIf="i">
+									@if (i) {
+									<div>
 										<div>
-											<span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span>
+											@for (l of i.levels; track l) {
+											<span>&nbsp;&nbsp;&nbsp;</span>
+											}
 											<span [ngOptionHighlight]="search">{{i.Name}}</span>
 										</div>
 									</div>
+									}
 								</ng-template>
 							</ng-select>
 						</div>
 					</ion-item>
+					}
 				</ion-list>
-
 				<!-- <ion-list-header lines="full">
-					<ion-label color="dark">So với</ion-label>
-				</ion-list-header> -->
-
+              <ion-label color="dark">So với</ion-label>
+            </ion-list-header> -->
 				<div class="ion-padding">
 					<!-- <div class="c-control">
-						<ng-select class="c-input no-check-dirty" (change)="selectPriceList();" appendTo="#order-detail-page" [(ngModel)]="item" labelForId="IDBranch" [items]="items" bindLabel="Name" bindValue="" placeholder="{{'price-report-placeholder' | translate}}">
-							<ng-template ng-option-tmp let-i="item" let-search="searchTerm">
-								<div *ngIf="i">
-									<div> <span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span> <span [ngOptionHighlight]="search">{{i.Name}}</span></div>
-								</div>
-							</ng-template>
-						</ng-select>
-					</div> -->
+              <ng-select class="c-input no-check-dirty" (change)="selectPriceList();" appendTo="#order-detail-page" [(ngModel)]="item" labelForId="IDBranch" [items]="items" bindLabel="Name" bindValue="" placeholder="{{'price-report-placeholder' | translate}}">
+                <ng-template ng-option-tmp let-i="item" let-search="searchTerm">
+                  <div *ngIf="i">
+                    <div> <span *ngFor="let l of i.levels">&nbsp;&nbsp;&nbsp;</span> <span [ngOptionHighlight]="search">{{i.Name}}</span></div>
+                  </div>
+                </ng-template>
+              </ng-select>
+            </div> -->
 					<div class="c-control">
 						<ion-button (click)="loadNode(null)" expand="block" [disabled]="submitAttempt"> {{'View price list' | translate}} </ion-button>
 					</div>
 				</div>
 			</div>
-
+			}
 			<div class="ion-padding" style="padding-bottom: 0"></div>
 		</div>
+		}
 	</ion-fab>
-
-	<div *ngIf="item && setQuery" style="min-width: 300px; height: calc(100vh - 65px)">
-		<app-price-list-compare
-			[showSearch]="pageConfig.isShowSearch"
-			[setQuery]="setQuery"
-			[showDifferenceOnly]="showDifferenceOnly"
-			*ngIf="segmentView=='price-list-compare'"
-		></app-price-list-compare>
-		<app-price-list-version-compare
-			[showSearch]="pageConfig.isShowSearch"
-			[setQuery]="setQuery"
-			*ngIf="segmentView=='price-list-version-compare'"
-		></app-price-list-version-compare>
+	} @if (item && setQuery) {
+	<div style="min-width: 300px; height: calc(100vh - 65px)">
+		@if (segmentView=='price-list-compare') {
+		<app-price-list-compare [showSearch]="pageConfig.isShowSearch" [setQuery]="setQuery" [showDifferenceOnly]="showDifferenceOnly"></app-price-list-compare>
+		} @if (segmentView=='price-list-version-compare') {
+		<app-price-list-version-compare [showSearch]="pageConfig.isShowSearch" [setQuery]="setQuery"></app-price-list-version-compare>
+		}
 	</div>
+	}
 </ion-content>

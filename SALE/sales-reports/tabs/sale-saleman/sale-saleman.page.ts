@@ -1,6 +1,6 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SALE_OrderService } from 'src/app/pages/SALE/.services/sale-order.service';
-import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
+import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -12,6 +12,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-sale-saleman',
 	templateUrl: 'sale-saleman.page.html',
 	styleUrls: ['sale-saleman.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SaleSalemanPage extends PageBase {
@@ -83,7 +84,6 @@ export class SaleSalemanPage extends PageBase {
 		}
 
 		this.submitAttempt = true;
-		
 
 		this.loadingController
 			.create({
@@ -93,7 +93,8 @@ export class SaleSalemanPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider.saleSalemanReport(this.reportQuery)
+				this.pageProvider
+					.saleSalemanReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -174,7 +175,8 @@ export class SaleSalemanPage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider.exportSaleSalemanReport(this.reportQuery)
+				this.pageProvider
+					.exportSaleSalemanReport(this.reportQuery)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();

@@ -24,69 +24,53 @@
 				<ion-label>{{'Revenue' | translate}}</ion-label>
 			</ion-segment-button>
 			<!-- <ion-segment-button value="sales-reports/sale-saleman">
-				<ion-label>{{'Sales staff' | translate}}</ion-label>
-			</ion-segment-button> -->
+      <ion-label>{{'Sales staff' | translate}}</ion-label>
+    </ion-segment-button> -->
 		</ion-segment>
 	</ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" appScrollbarTheme appPrintFix class="A4" [ngClass]="{withFeature: pageConfig.isShowFeature}" forceOverscroll="false">
-	<ion-fab *ngIf="pageConfig.isShowFeature" [ngClass]="{withSearch: pageConfig.isShowSearch}" class="feature no-print" vertical="top" horizontal="end" slot="fixed">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab [ngClass]="{withSearch: pageConfig.isShowSearch}" class="feature no-print" vertical="top" horizontal="end" slot="fixed">
 		<ion-list-header lines="inset">
 			<ion-label color="dark">{{'Sort condition' | translate}}</ion-label>
 		</ion-list-header>
 		<div class="ion-padding" style="padding-bottom: 0">
 			<div class="c-control">
 				<label class="c-label">{{'Time' | translate}} ({{filter.fromDate}} - {{filter.toDate}})</label>
-				<ion-button *ngIf="filter.frequency == 1" (click)="changeDateFillter('d')" [fill]="filter.type=='d'? 'solid': 'outline'" size="small"
-					>{{'Today' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 1" (click)="changeDateFillter('dw')" [fill]="filter.type=='dw'? 'solid': 'outline'" size="small"
-					>{{'This week' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 1" (click)="changeDateFillter('dm')" [fill]="filter.type=='dm'? 'solid': 'outline'" size="small"
-					>{{'This month' | translate}}</ion-button
-				>
-
-				<ion-button *ngIf="filter.frequency == 2" (click)="changeDateFillter('m')" [fill]="filter.type=='m'? 'solid': 'outline'" size="small"
-					>{{'This month' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 2" (click)="changeDateFillter('m3')" [fill]="filter.type=='m3'? 'solid': 'outline'" size="small"
-					>{{'3 months' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 2" (click)="changeDateFillter('m6')" [fill]="filter.type=='m6'? 'solid': 'outline'" size="small"
-					>{{'6 months' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 2" (click)="changeDateFillter('my')" [fill]="filter.type=='my'? 'solid': 'outline'" size="small"
-					>{{'This year' | translate}}</ion-button
-				>
-
-				<ion-button *ngIf="filter.frequency == 3" (click)="changeDateFillter('q')" [fill]="filter.type=='q'? 'solid': 'outline'" size="small"
-					>{{'This quarter' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 3" (click)="changeDateFillter('q2')" [fill]="filter.type=='q2'? 'solid': 'outline'" size="small"
-					>{{'2 quarters' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 3" (click)="changeDateFillter('q3')" [fill]="filter.type=='q3'? 'solid': 'outline'" size="small"
-					>{{'3 quarters' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 3" (click)="changeDateFillter('qy')" [fill]="filter.type=='qy'? 'solid': 'outline'" size="small"
-					>{{'This year' | translate}}</ion-button
-				>
-
-				<ion-button *ngIf="filter.frequency == 4" (click)="changeDateFillter('y')" [fill]="filter.type=='y'? 'solid': 'outline'" size="small"
-					>{{'This year' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 4" (click)="changeDateFillter('y2')" [fill]="filter.type=='y2'? 'solid': 'outline'" size="small"
-					>{{'2 years' | translate}}</ion-button
-				>
-				<ion-button *ngIf="filter.frequency == 4" (click)="changeDateFillter('y3')" [fill]="filter.type=='y3'? 'solid': 'outline'" size="small"
-					>{{'3 years' | translate}}</ion-button
-				>
-
+				@if (filter.frequency == 1) {
+				<ion-button (click)="changeDateFillter('d')" [fill]="filter.type=='d'? 'solid': 'outline'" size="small">{{'Today' | translate}}</ion-button>
+				} @if (filter.frequency == 1) {
+				<ion-button (click)="changeDateFillter('dw')" [fill]="filter.type=='dw'? 'solid': 'outline'" size="small">{{'This week' | translate}}</ion-button>
+				} @if (filter.frequency == 1) {
+				<ion-button (click)="changeDateFillter('dm')" [fill]="filter.type=='dm'? 'solid': 'outline'" size="small">{{'This month' | translate}}</ion-button>
+				} @if (filter.frequency == 2) {
+				<ion-button (click)="changeDateFillter('m')" [fill]="filter.type=='m'? 'solid': 'outline'" size="small">{{'This month' | translate}}</ion-button>
+				} @if (filter.frequency == 2) {
+				<ion-button (click)="changeDateFillter('m3')" [fill]="filter.type=='m3'? 'solid': 'outline'" size="small">{{'3 months' | translate}}</ion-button>
+				} @if (filter.frequency == 2) {
+				<ion-button (click)="changeDateFillter('m6')" [fill]="filter.type=='m6'? 'solid': 'outline'" size="small">{{'6 months' | translate}}</ion-button>
+				} @if (filter.frequency == 2) {
+				<ion-button (click)="changeDateFillter('my')" [fill]="filter.type=='my'? 'solid': 'outline'" size="small">{{'This year' | translate}}</ion-button>
+				} @if (filter.frequency == 3) {
+				<ion-button (click)="changeDateFillter('q')" [fill]="filter.type=='q'? 'solid': 'outline'" size="small">{{'This quarter' | translate}}</ion-button>
+				} @if (filter.frequency == 3) {
+				<ion-button (click)="changeDateFillter('q2')" [fill]="filter.type=='q2'? 'solid': 'outline'" size="small">{{'2 quarters' | translate}}</ion-button>
+				} @if (filter.frequency == 3) {
+				<ion-button (click)="changeDateFillter('q3')" [fill]="filter.type=='q3'? 'solid': 'outline'" size="small">{{'3 quarters' | translate}}</ion-button>
+				} @if (filter.frequency == 3) {
+				<ion-button (click)="changeDateFillter('qy')" [fill]="filter.type=='qy'? 'solid': 'outline'" size="small">{{'This year' | translate}}</ion-button>
+				} @if (filter.frequency == 4) {
+				<ion-button (click)="changeDateFillter('y')" [fill]="filter.type=='y'? 'solid': 'outline'" size="small">{{'This year' | translate}}</ion-button>
+				} @if (filter.frequency == 4) {
+				<ion-button (click)="changeDateFillter('y2')" [fill]="filter.type=='y2'? 'solid': 'outline'" size="small">{{'2 years' | translate}}</ion-button>
+				} @if (filter.frequency == 4) {
+				<ion-button (click)="changeDateFillter('y3')" [fill]="filter.type=='y3'? 'solid': 'outline'" size="small">{{'3 years' | translate}}</ion-button>
+				}
 				<ion-button (click)="changeDateFillter('set')" [fill]="filter.type=='set'? 'solid': 'outline'" size="small">{{'Options' | translate}}</ion-button>
-
-				<div *ngIf="filter.type=='set'" class="date-pick">
+				@if (filter.type=='set') {
+				<div class="date-pick">
 					<input
 						(change)="changeDateFillter('setdone')"
 						[(ngModel)]="filter.fromDate"
@@ -108,13 +92,12 @@
 						value=""
 					/>
 				</div>
+				}
 			</div>
-
 			<div class="c-control">
 				<ion-button [disabled]="submitAttempt" color="primary" expand="block" (click)="runReports()">{{'Calculate data' | translate}}</ion-button>
 				<!-- shape="round" -->
 			</div>
-
 			<div class="c-control">
 				<ion-button [disabled]="submitAttempt" color="primary" fill="outline" expand="block" (click)="exportInvoiceReport()"
 					>{{'Export detailed Excel...' | translate}}</ion-button
@@ -123,5 +106,6 @@
 			</div>
 		</div>
 	</ion-fab>
+	}
 	<ion-router-outlet></ion-router-outlet>
 </ion-content>

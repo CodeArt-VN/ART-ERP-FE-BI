@@ -1,6 +1,6 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AC_ARInvoiceService } from 'src/app/pages/ACCOUNTANT/.services/ac-ar-invoice.service';
-import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
+import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -12,6 +12,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-revenue',
 	templateUrl: 'revenue.page.html',
 	styleUrls: ['revenue.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class RevenuePage extends PageBase {
@@ -82,7 +83,6 @@ export class RevenuePage extends PageBase {
 		}
 
 		this.submitAttempt = true;
-		
 
 		this.loadingController
 			.create({
@@ -92,7 +92,8 @@ export class RevenuePage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider.arInvoiceReport(this.reportQuery)
+				this.pageProvider
+					.arInvoiceReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -170,7 +171,8 @@ export class RevenuePage extends PageBase {
 			})
 			.then((loading) => {
 				loading.present();
-				this.pageProvider.exportARInvoiceReport(this.reportQuery)
+				this.pageProvider
+					.exportARInvoiceReport(this.reportQuery)
 					.then((response: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();

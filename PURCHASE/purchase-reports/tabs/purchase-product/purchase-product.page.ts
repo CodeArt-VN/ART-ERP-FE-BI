@@ -1,6 +1,6 @@
 import { PURCHASE_OrderService } from 'src/app/pages/PURCHASE/.services/purchase-order.service';
-import { Component, ViewChild } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, NavController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ActionSheetController, AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-purchase-product',
 	templateUrl: 'purchase-product.page.html',
 	styleUrls: ['purchase-product.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PurchaseProductPage extends PageBase {
@@ -96,7 +97,8 @@ export class PurchaseProductPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider.purchaseProductReport(this.reportQuery)
+				this.pageProvider
+					.purchaseProductReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -248,7 +250,8 @@ export class PurchaseProductPage extends PageBase {
 	}
 
 	ExportPurchaseOutletReport() {
-		this.pageProvider.exportPurchaseOutletReport(this.reportQuery)
+		this.pageProvider
+			.exportPurchaseOutletReport(this.reportQuery)
 			.then((response: any) => {
 				this.downloadURLContent(response);
 			})

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, NavController, NavParams, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ActionSheetController, AlertController, LoadingController, NavController, NavParams, PopoverController } from '@ionic/angular/lazy';
 import { TranslateService } from '@ngx-translate/core';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -15,6 +15,7 @@ import { PopoverPage } from '../../../SYS/popover/popover.page';
 	templateUrl: './sale-summary-mobile.page.html',
 	styleUrls: ['./sale-summary-mobile.page.scss'],
 	providers: [PopoverPage, NavParams],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SaleSummaryMobilePage extends PageBase {

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { AC_CaseProvider, BI_HRM_PayrollPerBranchProvider } from 'src/app/services/static/services.service';
@@ -11,6 +11,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-branch-payroll-report',
 	templateUrl: 'branch-payroll-report.page.html',
 	styleUrls: ['branch-payroll-report.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class BranchPayrollReportPage extends PageBase {
@@ -91,11 +92,10 @@ export class BranchPayrollReportPage extends PageBase {
 		this.env
 			.showLoading(
 				'Please wait for a few moments',
-				this.payrollSyncService
-					.syncHRPayrollPerBranch({
-						Month: this.selectedCycle.Month,
-						Year: this.selectedCycle.Year,
-					})
+				this.payrollSyncService.syncHRPayrollPerBranch({
+					Month: this.selectedCycle.Month,
+					Year: this.selectedCycle.Year,
+				})
 			)
 			.then((resp) => {
 				this.refresh();
@@ -107,11 +107,10 @@ export class BranchPayrollReportPage extends PageBase {
 		this.env
 			.showLoading(
 				'Please wait for a few moments',
-				this.payrollSyncService
-					.syncHRPayrollPerBranchToSAP({
-						Month: this.selectedCycle.Month,
-						Year: this.selectedCycle.Year,
-					})
+				this.payrollSyncService.syncHRPayrollPerBranchToSAP({
+					Month: this.selectedCycle.Month,
+					Year: this.selectedCycle.Year,
+				})
 			)
 			.then((resp) => {
 				this.env.showMessage('Synchronization completed');

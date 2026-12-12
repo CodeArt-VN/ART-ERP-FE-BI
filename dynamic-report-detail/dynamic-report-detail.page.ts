@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
+import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
 import { BIReport } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -13,6 +13,7 @@ import { SYS_FormProvider } from 'src/app/services/static/services.service';
 	selector: 'app-dynamic-report-detail',
 	templateUrl: 'dynamic-report-detail.page.html',
 	styleUrls: ['dynamic-report-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class DynamicReportDetailPage extends PageBase {
@@ -49,12 +50,11 @@ export class DynamicReportDetailPage extends PageBase {
 				let id = param.get('id') != 'null' ? parseInt(param.get('id')) : null;
 				let code = param.get('code') != 'null' ? param.get('code') : null;
 
-				if (id && id != this.id ) {
+				if (id && id != this.id) {
 					this.id = id;
 					this.code = null;
 					this.refresh();
-				}
-				else if (code && code != this.code) {
+				} else if (code && code != this.code) {
 					this.id = null;
 					this.code = code;
 					this.refresh();
@@ -141,14 +141,16 @@ export class DynamicReportDetailPage extends PageBase {
 		const orderBy = this.item?.DataConfig?.OrderBy;
 		if (!orderBy?.length) return;
 
-		this.pageConfig.sort = orderBy.map((o) => {
-			const dim = (o.Title || o.Property || '').replace(/^\[|\]$/g, '');
-			const method = (o.Method || '').toLowerCase();
-			return {
-				Dimension: dim,
-				Order: method === 'desc' ? ('DESC' as const) : ('ASC' as const),
-			};
-		}).filter((s) => s.Dimension);
+		this.pageConfig.sort = orderBy
+			.map((o) => {
+				const dim = (o.Title || o.Property || '').replace(/^\[|\]$/g, '');
+				const method = (o.Method || '').toLowerCase();
+				return {
+					Dimension: dim,
+					Order: method === 'desc' ? ('DESC' as const) : ('ASC' as const),
+				};
+			})
+			.filter((s) => s.Dimension);
 
 		this.parseSort();
 	}
@@ -349,9 +351,7 @@ export class DynamicReportDetailPage extends PageBase {
 				}
 
 				const stringValue = String(value);
-				return /[",\r\n]/.test(stringValue)
-					? `"${stringValue.replace(/"/g, '""')}"`
-					: stringValue;
+				return /[",\r\n]/.test(stringValue) ? `"${stringValue.replace(/"/g, '""')}"` : stringValue;
 			};
 
 			// Create CSV content with BOM

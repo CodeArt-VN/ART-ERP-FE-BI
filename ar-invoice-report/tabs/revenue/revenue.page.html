@@ -3,7 +3,8 @@
 
 	<div style="overflow: auto">
 		<ng-container>
-			<section class="sheet rpt" *ngFor="let b of branches">
+			@for (b of branches; track b) {
+			<section class="sheet rpt">
 				<table>
 					<thead>
 						<tr>
@@ -30,7 +31,6 @@
 											</tr>
 										</tbody>
 									</table>
-
 									<table class="rpt-header rpt-nvgh-header" cellpadding="0" cellspacing="0">
 										<tbody>
 											<tr>
@@ -41,7 +41,6 @@
 											</tr>
 										</tbody>
 									</table>
-
 									<div class="ds-san-pham">
 										<table cellpadding="0" cellspacing="0">
 											<tbody>
@@ -55,8 +54,8 @@
 													<td>{{'Total after tax' | translate}}</td>
 												</tr>
 											</tbody>
-
-											<tr *ngFor="let i of b.itemList; let idx = index; ">
+											@for (i of b.itemList; track i; let idx = $index) {
+											<tr>
 												<td class="cen">{{idx+1}}</td>
 												<td class="cen">{{i.IDAR}}</td>
 												<td class="cen">{{i.IDSO}}</td>
@@ -70,6 +69,7 @@
 												</td>
 												<td class="num">{{i.TotalAfterTaxText}}</td>
 											</tr>
+											}
 											<tbody>
 												<tr>
 													<td class="title bol" colspan="6">{{'Total' | translate}}</td>
@@ -80,7 +80,6 @@
 											</tbody>
 										</table>
 									</div>
-
 									<div class="no-break-page">
 										<table class="chu-ky" cellpadding="0" cellspacing="0">
 											<tbody>
@@ -105,7 +104,6 @@
 							</td>
 						</tr>
 					</tbody>
-
 					<tfoot>
 						<tr>
 							<td>
@@ -115,6 +113,7 @@
 					</tfoot>
 				</table>
 			</section>
+			}
 		</ng-container>
 	</div>
 </ion-content>

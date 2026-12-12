@@ -14,7 +14,7 @@
 			</ion-button>
 		</ion-buttons>
 		<!-- </ion-toolbar>
-	<ion-toolbar style="--padding-start: 4px;" color="primary"> -->
+  <ion-toolbar style="--padding-start: 4px;" color="primary"> -->
 		<ion-segment color="primary" scrollable="true" (ionChange)="segmentChanged($event)" [value]="segmentView.Page">
 			<ion-segment-button value="s1">
 				<ion-label>{{'Order' | translate}}</ion-label>
@@ -29,57 +29,61 @@
 <ion-content [fullscreen]="true" appScrollbarTheme>
 	<div class="main-view ion-padding">
 		<!-- <div class="row-1" [hidden]="!(items.length && segmentView.Page == 's1')">
-			<div class="col-1">
-				<div class="c-box">
-					<canvas style="cursor: pointer;" id="barCanvas" #barCanvas width="400" height="200"></canvas>
-				</div>
-			</div>
-			<div class="col-2">
-				<div class="table-contain" *ngIf="items[0]?.salemans?.length">
-					<ion-grid>
-						<ion-row>
-							<ion-col>
-								<div>
-									<section class="table data-table">
-										<div class="row">
-											<div class="col2 cell">NVBH:</div>
-											<div class="col3 cell">{{items[0].salemans[0].FullName}}</div>
-										</div>
-										<div class="row">
-											<div class="col2 cell">Thời gian:</div>
-											<div class="col3 cell">
-												<small>{{reportQuery.fromDate | date:'dd/MM/yy'}} - {{reportQuery.toDate | date:'dd/MM/yy'}}</small>
-											</div>
-										</div>
-										<div class="row">
-											<div class="col2 cell">Doanh số trước CK:</div>
-											<div class="col3 cell">{{items[0].salemans[0].TotalBeforeDiscountText}}</div>
-										</div>
-										<div class="row">
-											<div class="col2 cell">Chiết khấu:</div>
-											<div class="col3 cell">{{items[0].salemans[0].TotalDiscountText}}</div>
-										</div>
-										<div class="row">
-											<div class="col2 cell">Doanh số sau CK:</div>
-											<div class="col3 cell">{{items[0].salemans[0].TotalAfterDiscountText}}</div>
-										</div>
+    <div class="col-1">
+      <div class="c-box">
+        <canvas style="cursor: pointer;" id="barCanvas" #barCanvas width="400" height="200"></canvas>
+      </div>
+    </div>
+    <div class="col-2">
+      <div class="table-contain" *ngIf="items[0]?.salemans?.length">
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <div>
+                <section class="table data-table">
+                  <div class="row">
+                    <div class="col2 cell">NVBH:</div>
+                    <div class="col3 cell">{{items[0].salemans[0].FullName}}</div>
+                  </div>
+                  <div class="row">
+                    <div class="col2 cell">Thời gian:</div>
+                    <div class="col3 cell">
+                      <small>{{reportQuery.fromDate | date:'dd/MM/yy'}} - {{reportQuery.toDate | date:'dd/MM/yy'}}</small>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col2 cell">Doanh số trước CK:</div>
+                    <div class="col3 cell">{{items[0].salemans[0].TotalBeforeDiscountText}}</div>
+                  </div>
+                  <div class="row">
+                    <div class="col2 cell">Chiết khấu:</div>
+                    <div class="col3 cell">{{items[0].salemans[0].TotalDiscountText}}</div>
+                  </div>
+                  <div class="row">
+                    <div class="col2 cell">Doanh số sau CK:</div>
+                    <div class="col3 cell">{{items[0].salemans[0].TotalAfterDiscountText}}</div>
+                  </div>
 
-									</section>
-								</div>
-							</ion-col>
-						</ion-row>
-					</ion-grid>
-				</div>
-			</div>
-		</div> -->
-		<div class="row-1" *ngIf="(items.length && segmentView.Page == 's2')">
+                </section>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+  </div> -->
+		@if ((items.length && segmentView.Page == 's2')) {
+		<div class="row-1">
 			<div class="col-1">
 				<div class="c-box">
-					<app-e-chart *ngIf="!chartLoading" [chartOption]="chartOption" chartType="manual"></app-e-chart>
+					@if (!chartLoading) {
+					<app-e-chart [chartOption]="chartOption" chartType="manual"></app-e-chart>
+					}
 				</div>
 			</div>
 			<div class="col-2">
-				<div class="table-contain" *ngIf="items[0]?.salemans?.length">
+				@if (items[0]?.salemans?.length) {
+				<div class="table-contain">
 					<ion-grid>
 						<ion-row>
 							<ion-col>
@@ -117,160 +121,189 @@
 						</ion-row>
 					</ion-grid>
 				</div>
+				}
 			</div>
 		</div>
-
-		<section class="table s1" *ngIf="segmentView.Page == 's1'" style="max-width: 1024px; margin: -16px auto; min-height: calc(100vh - 64px)">
+		} @if (segmentView.Page == 's1') {
+		<section class="table s1" style="max-width: 1024px; margin: -16px auto; min-height: calc(100vh - 64px)">
 			<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-
-			<ng-container *ngFor="let i of items; let j = index;">
-				<div *ngIf="myHeaderFn(i, j, items); let header" class="row header">
-					<div class="col-id cell">#{{header.IDSaleOrder}}</div>
-					<div class="col-name cell">{{header.ContactName}} <span *ngIf="header.ContactCode"> ({{header.ContactCode}})</span></div>
-					<div class="col-OrderDate cell">{{header.OrderDate}}</div>
-					<div class="col-money cell">{{header.OriginalTotalAfterDiscountText}}</div>
+			@for (i of items; track i; let j = $index) { @if (myHeaderFn(i, j, items); as header) {
+			<div class="row header">
+				<div class="col-id cell">#{{header.IDSaleOrder}}</div>
+				<div class="col-name cell">
+					{{header.ContactName}} @if (header.ContactCode) {
+					<span> ({{header.ContactCode}})</span>
+					}
 				</div>
-
-				<div class="row">
-					<div class="col-code cell">{{i.ItemCode}}</div>
-					<div class="col-name cell"><b>{{i.ItemCode}}&nbsp;</b>{{i.ItemName}}</div>
-					<div class="col-number cell">
-						<ion-text color="success" *ngIf="i.ShippedQuantity==i.Quantity">{{i.ShippedQuantity}}/{{i.Quantity}} <small>{{i.UoM}}</small></ion-text>
-						<ion-text color="danger" *ngIf="i.ShippedQuantity!=i.Quantity">
-							<b>{{i.ShippedQuantity}}</b>/{{i.Quantity}}
-							<small>{{i.UoM}}</small>
-						</ion-text>
-					</div>
-					<div class="col-money cell">
-						<small *ngIf="i.IsPromotionItem">{{'Promotion' | translate}}</small>
-						<span *ngIf="!i.IsPromotionItem">
-							<span *ngIf="i.ShippedQuantity!=i.Quantity && i.TotalAfterDiscount">{{i.TotalAfterDiscountText}}/</span>{{i.OriginalTotalAfterDiscountText}}</span
-						>
-					</div>
+				<div class="col-OrderDate cell">{{header.OrderDate}}</div>
+				<div class="col-money cell">{{header.OriginalTotalAfterDiscountText}}</div>
+			</div>
+			}
+			<div class="row">
+				<div class="col-code cell">{{i.ItemCode}}</div>
+				<div class="col-name cell"><b>{{i.ItemCode}}&nbsp;</b>{{i.ItemName}}</div>
+				<div class="col-number cell">
+					@if (i.ShippedQuantity==i.Quantity) {
+					<ion-text color="success">{{i.ShippedQuantity}}/{{i.Quantity}} <small>{{i.UoM}}</small></ion-text>
+					} @if (i.ShippedQuantity!=i.Quantity) {
+					<ion-text color="danger">
+						<b>{{i.ShippedQuantity}}</b>/{{i.Quantity}}
+						<small>{{i.UoM}}</small>
+					</ion-text>
+					}
 				</div>
-			</ng-container>
+				<div class="col-money cell">
+					@if (i.IsPromotionItem) {
+					<small>{{'Promotion' | translate}}</small>
+					} @if (!i.IsPromotionItem) {
+					<span>
+						@if (i.ShippedQuantity!=i.Quantity && i.TotalAfterDiscount) {
+						<span>{{i.TotalAfterDiscountText}}/</span>
+						}{{i.OriginalTotalAfterDiscountText}}</span
+					>
+					}
+				</div>
+			</div>
+			}
 		</section>
-
-		<div class="row-full shadow table-contain-main" *ngIf="segmentView.Page == 's2'">
+		} @if (segmentView.Page == 's2') {
+		<div class="row-full shadow table-contain-main">
 			<div style="min-height: calc(100vh - 88px - 52px)">
 				<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-				<div class="Table-Container" *ngFor="let b of items">
-					<div class="froze-column" *ngFor="let s of b.salemans">
+				@for (b of items; track b) {
+				<div class="Table-Container">
+					@for (s of b.salemans; track s) {
+					<div class="froze-column">
 						<table>
-							<ng-container *ngFor="let i of s.itemList; let idx = index; ">
-								<tr>
-									<td class="percent-bar">
-										<span class="bar-container">
-											<span class="bar" [ngStyle]="{'width': 'calc(' + i.barPercent + '% - 0px'}" [style.background-color]="colorArray[idx]">
-												<span class="title">{{i.percent}} %</span>
-											</span>
+							@for (i of s.itemList; track i; let idx = $index) {
+							<tr>
+								<td class="percent-bar">
+									<span class="bar-container">
+										<span class="bar" [ngStyle]="{'width': 'calc(' + i.barPercent + '% - 0px'}" [style.background-color]="colorArray[idx]">
+											<span class="title">{{i.percent}} %</span>
 										</span>
-									</td>
-									<td rowspan="2" class="border-bottom">
-										<div class="item-name">{{i.ItemName}}</div>
-									</td>
-								</tr>
-
-								<tr>
-									<td style="color: var(--ion-color-primary); text-align: right">
+									</span>
+								</td>
+								<td rowspan="2" class="border-bottom">
+									<div class="item-name">{{i.ItemName}}</div>
+								</td>
+							</tr>
+							<tr>
+								<td style="color: var(--ion-color-primary); text-align: right">
+									<span>
+										<small><b> #{{i.ItemCode}}</b></small>
+									</span>
+								</td>
+							</tr>
+							@for (uom of i.UoMs; track uom; let gdx = $index) {
+							<tr>
+								@if (gdx == 0) {
+								<td [attr.rowspan]="i.UoMs.length"></td>
+								}
+								<td class="nowrap border-bottom">
+									<span>
+										<b> {{uom.ShippedQuantity}} </b>
+										<ion-text style="color: var(--ion-color-primary)"><small>{{uom.Name}}</small></ion-text>
+										@if (uom.PromotionQuantity) {
 										<span>
-											<small><b> #{{i.ItemCode}}</b></small>
+											<b>&nbsp;&nbsp;{{uom.PromotionQuantity}}</b>
+											<ion-text style="color: var(--ion-color-primary)"><small>KM</small></ion-text>
 										</span>
-									</td>
-								</tr>
-
-								<tr *ngFor="let uom of i.UoMs; let gdx = index; ">
-									<td [attr.rowspan]="i.UoMs.length" *ngIf="gdx == 0"></td>
-									<td class="nowrap border-bottom">
-										<span>
-											<b> {{uom.ShippedQuantity}} </b>
-											<ion-text style="color: var(--ion-color-primary)"><small>{{uom.Name}}</small></ion-text>
-
-											<span *ngIf="uom.PromotionQuantity">
-												<b>&nbsp;&nbsp;{{uom.PromotionQuantity}}</b>
-												<ion-text style="color: var(--ion-color-primary)"><small>KM</small></ion-text>
-											</span>
-										</span>
-									</td>
-								</tr>
-								<tr>
-									<td></td>
-								</tr>
-							</ng-container>
+										}
+									</span>
+								</td>
+							</tr>
+							}
+							<tr>
+								<td></td>
+							</tr>
+							}
 						</table>
 					</div>
-					<div class="scroll-column" *ngFor="let s of b.salemans">
+					} @for (s of b.salemans; track s) {
+					<div class="scroll-column">
 						<!-- item 1 -->
 						<table>
-							<ng-container *ngFor="let i of s.itemList; let idx = index; ">
-								<tr>
-									<td class="value-height">
-										<div class="mobile-width">
-											<ion-text *ngIf="idx==0" color="primary">
-												<small>{{'Before discount' | translate}}</small>
-											</ion-text>
-										</div>
-									</td>
-									<td class="value-height">
-										<div class="mobile-width">
-											<ion-text *ngIf="idx==0" color="primary">
-												<small>{{'Discount' | translate}}</small>
-											</ion-text>
-										</div>
-									</td>
-									<td class="value-height">
-										<div class="mobile-width">
-											<ion-text *ngIf="idx==0" color="primary">
-												<small>{{'After discount' | translate}}</small>
-											</ion-text>
-										</div>
-									</td>
-									<td class="value-height">
-										<div class="mobile-width">
-											<ion-text *ngIf="idx==0" color="primary">
-												<small>Sau Thuế</small>
-											</ion-text>
-										</div>
-									</td>
-								</tr>
-
-								<tr class="bold">
-									<td class="border-bottom">
-										<div>{{i.TotalBeforeDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{i.TotalDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{i.TotalAfterDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{i.TotalAfterTaxText}}</div>
-									</td>
-								</tr>
-
-								<tr *ngFor="let uom of i.UoMs; let gdx = index;" style="vertical-align: bottom">
-									<td class="border-bottom">
-										<div>{{uom.TotalBeforeDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{uom.TotalDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{uom.TotalAfterDiscountText}}</div>
-									</td>
-									<td class="border-bottom">
-										<div>{{uom.TotalAfterTaxText}}</div>
-									</td>
-								</tr>
-								<tr>
-									<td colspan="4"></td>
-								</tr>
-							</ng-container>
+							@for (i of s.itemList; track i; let idx = $index) {
+							<tr>
+								<td class="value-height">
+									<div class="mobile-width">
+										@if (idx==0) {
+										<ion-text color="primary">
+											<small>{{'Before discount' | translate}}</small>
+										</ion-text>
+										}
+									</div>
+								</td>
+								<td class="value-height">
+									<div class="mobile-width">
+										@if (idx==0) {
+										<ion-text color="primary">
+											<small>{{'Discount' | translate}}</small>
+										</ion-text>
+										}
+									</div>
+								</td>
+								<td class="value-height">
+									<div class="mobile-width">
+										@if (idx==0) {
+										<ion-text color="primary">
+											<small>{{'After discount' | translate}}</small>
+										</ion-text>
+										}
+									</div>
+								</td>
+								<td class="value-height">
+									<div class="mobile-width">
+										@if (idx==0) {
+										<ion-text color="primary">
+											<small>Sau Thuế</small>
+										</ion-text>
+										}
+									</div>
+								</td>
+							</tr>
+							<tr class="bold">
+								<td class="border-bottom">
+									<div>{{i.TotalBeforeDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{i.TotalDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{i.TotalAfterDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{i.TotalAfterTaxText}}</div>
+								</td>
+							</tr>
+							@for (uom of i.UoMs; track uom; let gdx = $index) {
+							<tr style="vertical-align: bottom">
+								<td class="border-bottom">
+									<div>{{uom.TotalBeforeDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{uom.TotalDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{uom.TotalAfterDiscountText}}</div>
+								</td>
+								<td class="border-bottom">
+									<div>{{uom.TotalAfterTaxText}}</div>
+								</td>
+							</tr>
+							}
+							<tr>
+								<td colspan="4"></td>
+							</tr>
+							}
 						</table>
 					</div>
+					}
 				</div>
+				}
 			</div>
 		</div>
+		}
 	</div>
 </ion-content>
