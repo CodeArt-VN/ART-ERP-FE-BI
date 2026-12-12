@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { NavController } from '@ionic/angular';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -13,6 +13,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-ar-invoice-report',
 	templateUrl: './ar-invoice-report.page.html',
 	styleUrls: ['./ar-invoice-report.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class ARInvoiceReportPage extends PageBase {

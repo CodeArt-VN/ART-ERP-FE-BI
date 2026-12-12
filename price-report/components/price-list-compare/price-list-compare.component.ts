@@ -1,8 +1,8 @@
-import { Component, ChangeDetectorRef, Input, Output, EventEmitter } from '@angular/core';
+import { Component, ChangeDetectorRef, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { WMS_PriceListService } from 'src/app/pages/WMS/.services/wms-price-list.service';
 import { FormBuilder, FormGroup, Validators, FormControl, FormArray } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, PopoverController, NavController } from '@ionic/angular';
+import { AlertController, LoadingController, PopoverController, NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { CommonService } from 'src/app/services/core/common.service';
 import { EnvService } from 'src/app/services/core/env.service';
@@ -12,6 +12,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-price-list-compare',
 	templateUrl: './price-list-compare.component.html',
 	styleUrls: ['./price-list-compare.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class PriceListCompareComponent extends PageBase {
@@ -54,34 +55,31 @@ export class PriceListCompareComponent extends PageBase {
 	preLoadData(event) {}
 
 	loadData(event) {
-		
-
 		if (this.pageProvider && !this.pageConfig.isEndOfData) {
 			if (event == 'search') {
-				this.priceListService.priceListCompareReport(this.query)
-					.then((result: any) => {
-						if (result.length == 0 || result.length < this.query.Take) {
-							this.pageConfig.isEndOfData = true;
-						}
-						this.items = result;
-						this.loadedData(null);
-					});
+				this.priceListService.priceListCompareReport(this.query).then((result: any) => {
+					if (result.length == 0 || result.length < this.query.Take) {
+						this.pageConfig.isEndOfData = true;
+					}
+					this.items = result;
+					this.loadedData(null);
+				});
 			} else {
 				this.query.Skip = this.items.length;
 				this.priceListService.priceListCompareReport(this.query).then((result: any) => {
-						if (result.length == 0 || result.length < this.query.Take) {
-							this.pageConfig.isEndOfData = true;
-						}
-						if (result.length > 0) {
-							let firstRow = result[0];
+					if (result.length == 0 || result.length < this.query.Take) {
+						this.pageConfig.isEndOfData = true;
+					}
+					if (result.length > 0) {
+						let firstRow = result[0];
 
-							//Fix dupplicate rows
-							//if (this.items.findIndex(d => d.Id == firstRow.Id) == -1) {
-							this.items = [...this.items, ...result];
-							//}
-						}
-						this.loadedData(event);
-					});
+						//Fix dupplicate rows
+						//if (this.items.findIndex(d => d.Id == firstRow.Id) == -1) {
+						this.items = [...this.items, ...result];
+						//}
+					}
+					this.loadedData(event);
+				});
 			}
 		} else {
 			this.loadedData(event);
@@ -108,7 +106,7 @@ export class PriceListCompareComponent extends PageBase {
 				if (this._showDifferenceOnly) {
 					const allEqual = arrPriceCols.length > 0 && arrPriceCols.every((v) => v === arrPriceCols[0]);
 					i._hidden = allEqual;
-				}else{
+				} else {
 					i._hidden = false;
 				}
 			});

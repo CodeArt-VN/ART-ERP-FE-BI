@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { NavController } from '@ionic/angular';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { NavController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -13,6 +13,7 @@ import { lib } from 'src/app/services/static/global-functions';
 	selector: 'app-sales-reports',
 	templateUrl: './sales-reports.page.html',
 	styleUrls: ['./sales-reports.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SalesReportsPage extends PageBase {

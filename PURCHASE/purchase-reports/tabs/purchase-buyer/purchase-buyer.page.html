@@ -3,7 +3,8 @@
 
 	<div style="overflow: auto">
 		<ng-container>
-			<section class="sheet rpt" *ngFor="let b of warehouses">
+			@for (b of warehouses; track b) {
+			<section class="sheet rpt">
 				<table>
 					<thead>
 						<tr>
@@ -28,27 +29,29 @@
 											</tr>
 											<tr>
 												<td colspan="6" class="bol title">
-													{{'Report' | translate}}
-													<span *ngIf="reportQuery.IsCalcShippedOnly">{{'sales quantity' | translate}}</span>
-													<span *ngIf="!reportQuery.IsCalcShippedOnly">MUA HÀNG</span>
+													{{'Report' | translate}} @if (reportQuery.IsCalcShippedOnly) {
+													<span>{{'sales quantity' | translate}}</span>
+													} @if (!reportQuery.IsCalcShippedOnly) {
+													<span>MUA HÀNG</span>
+													}
 												</td>
 											</tr>
 										</tbody>
 									</table>
-
 									<table class="rpt-header rpt-nvgh-header" cellpadding="0" cellspacing="0">
 										<tbody>
 											<tr>
 												<td class="head-c1">{{'Time' | translate}}:</td>
 												<td class="bol">
-													{{reportQuery.fromDate}} - {{reportQuery.toDate}}
-													<span *ngIf="reportQuery.IsCalcShippedOnly">{{'(deliverate date)' | translate}}</span>
-													<span *ngIf="!reportQuery.IsCalcShippedOnly">{{'(order date)' | translate}}</span>
+													{{reportQuery.fromDate}} - {{reportQuery.toDate}} @if (reportQuery.IsCalcShippedOnly) {
+													<span>{{'(deliverate date)' | translate}}</span>
+													} @if (!reportQuery.IsCalcShippedOnly) {
+													<span>{{'(order date)' | translate}}</span>
+													}
 												</td>
 											</tr>
 										</tbody>
 									</table>
-
 									<div class="ds-san-pham">
 										<table cellpadding="0" cellspacing="0">
 											<tbody>
@@ -63,13 +66,16 @@
 													<td class="num" rowspan="1">{{'sales quantity after discount' | translate}}</td>
 												</tr>
 											</tbody>
-
-											<tr *ngFor="let i of b.itemList; let idx = index; ">
+											@for (i of b.itemList; track i; let idx = $index) {
+											<tr>
 												<td class="cen">{{idx+1}}</td>
 												<td>
 													<div class="ten-sp min">
-														<b *ngIf="i.OwnerCode">{{i.OwnerCode}}</b><b *ngIf="!i.OwnerCode">{{i.IDOwner}}</b>
-														- {{i.OwnerName}}
+														@if (i.OwnerCode) {
+														<b>{{i.OwnerCode}}</b>
+														}@if (!i.OwnerCode) {
+														<b>{{i.IDOwner}}</b>
+														} - {{i.OwnerName}}
 													</div>
 												</td>
 												<td class="cen">{{i.OwnerWorkPhone}}</td>
@@ -77,7 +83,7 @@
 												<td class="num tien">{{i.TotalDiscountText}}</td>
 												<td class="num tien">{{i.TotalAfterDiscountText}}</td>
 											</tr>
-
+											}
 											<tbody>
 												<tr class="head">
 													<td class="num" colspan="3">{{'Total' | translate}}</td>
@@ -88,7 +94,6 @@
 											</tbody>
 										</table>
 									</div>
-
 									<div class="no-break-page">
 										<table class="chu-ky" cellpadding="0" cellspacing="0">
 											<tbody>
@@ -113,7 +118,6 @@
 							</td>
 						</tr>
 					</tbody>
-
 					<tfoot>
 						<tr>
 							<td>
@@ -123,6 +127,7 @@
 					</tfoot>
 				</table>
 			</section>
+			}
 		</ng-container>
 	</div>
 </ion-content>

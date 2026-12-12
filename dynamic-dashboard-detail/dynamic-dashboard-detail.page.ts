@@ -1,14 +1,14 @@
-import { ChangeDetectorRef, Component, Type, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, Type, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
+import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
 import { BIReport } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { ReportService } from 'src/app/services/custom/report.service';
 
 import { ActivatedRoute } from '@angular/router';
-import { IonSearchbar } from '@ionic/angular';
-import { DisplayGrid, GridType, GridsterItem } from 'angular-gridster2';
+import { IonSearchbar } from '@ionic/angular/lazy';
+import { DisplayGrid, GridType, GridsterItemConfig } from 'angular-gridster2';
 import { dog } from 'src/environments/environment';
 import { BI_DashboardDetailProvider, BI_DashboardProvider, SYS_FormProvider } from 'src/app/services/static/services.service';
 
@@ -16,6 +16,7 @@ import { BI_DashboardDetailProvider, BI_DashboardProvider, SYS_FormProvider } fr
 	selector: 'app-dynamic-dashboard-detail',
 	templateUrl: 'dynamic-dashboard-detail.page.html',
 	styleUrls: ['dynamic-dashboard-detail.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class DynamicDashboardDetailPage extends PageBase {
@@ -23,7 +24,7 @@ export class DynamicDashboardDetailPage extends PageBase {
 	@ViewChild('reportSearch') searchBar: IonSearchbar;
 	observer = null;
 	options: any;
-	items: Array<GridsterItem>;
+	items: Array<GridsterItemConfig>;
 	isAddReportModalOpen = false;
 	groupList;
 	reportSearchKeyword = '';

@@ -1,11 +1,11 @@
-import { IonicModule } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular/lazy';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DynamicDashboardDetailPage } from './dynamic-dashboard-detail.page';
 import { ShareModule } from 'src/app/share.module';
-import { GridsterComponent, GridsterItemComponent } from 'angular-gridster2';
+import { Gridster, GridsterItem } from 'angular-gridster2';
 import { PipesModule } from 'src/app/pipes/pipes.module';
 
 @NgModule({
@@ -17,8 +17,8 @@ import { PipesModule } from 'src/app/pipes/pipes.module';
 		ShareModule,
 		PipesModule,
 		RouterModule.forChild([{ path: '', component: DynamicDashboardDetailPage }]),
-		GridsterComponent,
-		GridsterItemComponent,
+		Gridster,
+		GridsterItem,
 	],
 	declarations: [DynamicDashboardDetailPage],
 })

@@ -1,6 +1,6 @@
 import { Location } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
-import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AlertController, ItemReorderEventDetail, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { BI_DashboardProvider, BRA_BranchProvider, SYS_FormProvider } from 'src/app/services/static/services.service';
@@ -9,6 +9,7 @@ import { BI_DashboardProvider, BRA_BranchProvider, SYS_FormProvider } from 'src/
 	selector: 'app-dynamic-dashboard',
 	templateUrl: 'dynamic-dashboard.page.html',
 	styleUrls: ['dynamic-dashboard.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class DynamicDashboardPage extends PageBase {

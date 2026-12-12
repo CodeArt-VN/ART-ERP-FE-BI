@@ -3,7 +3,8 @@
 
 	<div style="overflow: auto">
 		<ng-container>
-			<section class="sheet rpt" *ngFor="let b of warehouses">
+			@for (b of warehouses; track b) {
+			<section class="sheet rpt">
 				<table>
 					<thead>
 						<tr>
@@ -18,38 +19,36 @@
 								<div class="top-zone">
 									<!-- Có thể xóa -->
 									<!-- <table class="rpt-header" cellpadding="0" cellspacing="0">
-                                        <tbody>
-                                            <tr>
-                                                <td class="head-c1">{{'Sales from Company' | translate}}:</td>
-                                                <td class="bol">{{b.Name}}</td>
-                                                <td class="num"></td>
-                                                <td class="bol"></td>
-                                                <td class="num">{{'Printing date' | translate}}:</td>
-                                                <td class="num bol ngay-hd">{{today}}</td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="6" class="bol title">
-                                                    {{'Report' | translate}}
-                                                    <span *ngIf="reportQuery.IsCalcShippedOnly">{{'sales quantity' | translate}}</span> 
-                                                    <span *ngIf="!reportQuery.IsCalcShippedOnly">{{'Order' | translate}}</span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-
-                                    <table class="rpt-header rpt-nvgh-header" cellpadding="0" cellspacing="0">
-                                        <tbody>
-                                            <tr>
-                                                <td class="head-c1">{{'Time' | translate}}:</td>
-                                                <td class="bol">
-                                                    {{reportQuery.fromDate}} - {{reportQuery.toDate}}
-                                                    <span *ngIf="reportQuery.IsCalcShippedOnly">{{'(deliverate date)' | translate}}</span>
-                                                    <span *ngIf="!reportQuery.IsCalcShippedOnly">{{'(order date)' | translate}}</span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table> -->
-
+                    <tbody>
+                      <tr>
+                        <td class="head-c1">{{'Sales from Company' | translate}}:</td>
+                        <td class="bol">{{b.Name}}</td>
+                        <td class="num"></td>
+                        <td class="bol"></td>
+                        <td class="num">{{'Printing date' | translate}}:</td>
+                        <td class="num bol ngay-hd">{{today}}</td>
+                      </tr>
+                      <tr>
+                        <td colspan="6" class="bol title">
+                          {{'Report' | translate}}
+                          <span *ngIf="reportQuery.IsCalcShippedOnly">{{'sales quantity' | translate}}</span>
+                          <span *ngIf="!reportQuery.IsCalcShippedOnly">{{'Order' | translate}}</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="rpt-header rpt-nvgh-header" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td class="head-c1">{{'Time' | translate}}:</td>
+                        <td class="bol">
+                          {{reportQuery.fromDate}} - {{reportQuery.toDate}}
+                          <span *ngIf="reportQuery.IsCalcShippedOnly">{{'(deliverate date)' | translate}}</span>
+                          <span *ngIf="!reportQuery.IsCalcShippedOnly">{{'(order date)' | translate}}</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table> -->
 									<!-- NEW -->
 									<!-- Header -->
 									<table class="rpt-header" cellpadding="0" cellspacing="0">
@@ -67,7 +66,6 @@
                           </a> -->
 												</td>
 											</tr>
-
 											<tr>
 												<td class="head-c1">Đơn vị:</td>
 												<td class="bol">{{b.Name}}</td>
@@ -81,7 +79,6 @@
 											</tr>
 										</tbody>
 									</table>
-
 									<!-- Thông tin item -->
 									<div class="ds-san-pham">
 										<table cellpadding="0" cellspacing="0">
@@ -99,7 +96,8 @@
 													<td class="num">Thuế GTGT</td>
 												</tr>
 												<ng-container>
-													<tr *ngFor="let i of b.itemList; let idx = index; ">
+													@for (i of b.itemList; track i; let idx = $index) {
+													<tr>
 														<td class="cen">{{idx+1}}</td>
 														<td>
 															<div class="num">{{i.InvoiceNo}}</div>
@@ -120,11 +118,12 @@
 														<td class="num">
 															<span> {{i.Tax }} </span>
 														</td>
-														<!--                            
-                            <td class="num">
-                              <span> {{i.Tax | number: '1.0-0' }} </span>
-                            </td> -->
+														<!--
+                              <td class="num">
+                                <span> {{i.Tax | number: '1.0-0' }} </span>
+                              </td> -->
 													</tr>
+													}
 												</ng-container>
 												<tr>
 													<td colspan="4" class="num" style="text-align: left !important">{{'Total' | translate}}</td>
@@ -142,7 +141,6 @@
 											</tbody>
 										</table>
 									</div>
-
 									<!-- Chữ ký // Đã xong -->
 									<div class="no-break-page">
 										<table class="chu-ky" cellpadding="0" cellspacing="0">
@@ -168,7 +166,6 @@
 							</td>
 						</tr>
 					</tbody>
-
 					<tfoot>
 						<tr>
 							<td>
@@ -178,6 +175,7 @@
 					</tfoot>
 				</table>
 			</section>
+			}
 		</ng-container>
 	</div>
 </ion-content>

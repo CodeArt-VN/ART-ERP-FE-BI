@@ -1,6 +1,6 @@
 import { SALE_OrderService } from 'src/app/pages/SALE/.services/sale-order.service';
-import { Component, ViewChild } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ActionSheetController, AlertController, LoadingController, PopoverController, NavController, Platform } from '@ionic/angular/lazy';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';
@@ -12,6 +12,7 @@ import { CommonService } from 'src/app/services/core/common.service';
 	selector: 'app-sale-product',
 	templateUrl: 'sale-product.page.html',
 	styleUrls: ['sale-product.page.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false,
 })
 export class SaleProductPage extends PageBase {
@@ -100,7 +101,8 @@ export class SaleProductPage extends PageBase {
 			.then((loading) => {
 				loading.present();
 
-				this.pageProvider.saleProductReport(this.reportQuery)
+				this.pageProvider
+					.saleProductReport(this.reportQuery)
 					.then((resp: any) => {
 						this.submitAttempt = false;
 						if (loading) loading.dismiss();
@@ -274,7 +276,8 @@ export class SaleProductPage extends PageBase {
 	}
 
 	exportSaleProductReport() {
-		this.pageProvider.exportSaleProductReport(this.reportQuery)
+		this.pageProvider
+			.exportSaleProductReport(this.reportQuery)
 			.then((response: any) => {
 				this.downloadURLContent(response);
 			})

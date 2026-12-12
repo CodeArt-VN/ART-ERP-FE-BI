@@ -8,50 +8,66 @@
 			{{ 'Unit' | translate }}
 		</div>
 
-		<div class="col-number cell" [title]="c" *ngFor="let c of columns">
-			{{ c }}
-		</div>
+		@for (c of columns; track c) {
+			<div class="col-number cell" [title]="c">
+				{{ c }}
+			</div>
+		}
 	</header>
 	<form (submit)="refresh()" action="#">
-		<header class="filter" *ngIf="pageConfig.isShowSearch">
-			<div class="col-checkbox cell"></div>
-			<div class="col-name cell">
-				<input [ngModelOptions]="{ standalone: true }" [(ngModel)]="query.Keyword" class="c-input" [ngClass]="{ active: query.Keyword }" type="text" />
-				<ion-icon class="min-btn" (click)="query.Keyword = ''; refresh()" *ngIf="query.Keyword" name="close-circle-outline"></ion-icon>
-			</div>
-			<div class="col-id cell"></div>
-			<div class="col-number cell" *ngFor="let c of columns"></div>
-			<button mat-raised-button type="submit" style="display: none">Search</button>
-		</header>
+		@if (pageConfig.isShowSearch) {
+			<header class="filter">
+				<div class="col-checkbox cell"></div>
+				<div class="col-name cell">
+					<input [ngModelOptions]="{ standalone: true }" [(ngModel)]="query.Keyword" class="c-input" [ngClass]="{ active: query.Keyword }" type="text" />
+					@if (query.Keyword) {
+						<ion-icon class="min-btn" (click)="query.Keyword = ''; refresh()" name="close-circle-outline"></ion-icon>
+					}
+				</div>
+				<div class="col-id cell"></div>
+				@for (c of columns; track c) {
+					<div class="col-number cell"></div>
+				}
+				<button mat-raised-button type="submit" style="display: none">Search</button>
+			</header>
+		}
 	</form>
 
 	<app-page-message [itemsLength]="items.length" [showSpinner]="pageConfig.showSpinner"></app-page-message>
-	<div *ngFor="let i of items; let j = index" class="row" [hidden]="i._hidden"  [ngClass]="{ odd: j % 2 != 0 }" [ngClass]="{ selected: i.checked }">
-		<div class="col-checkbox cell">
-			<input (click)="changeSelection(i, $event)" class="c-checkbox" [(ngModel)]="i.checked" type="checkbox" />
+	@for (i of items; track i; let j = $index) {
+		<div class="row" [hidden]="i._hidden" [ngClass]="{ odd: j % 2 != 0 }" [ngClass]="{ selected: i.checked }">
+			<div class="col-checkbox cell">
+				<input (click)="changeSelection(i, $event)" class="c-checkbox" [(ngModel)]="i.checked" type="checkbox" />
+			</div>
+			<div class="col-name cell" [ngClass]="{ disabled: i.IsDisabled }">
+				<span [title]="i.ItemName">
+					<a (click)="nav('item/' + i.ItemId)" class="clickable">
+						@if (i.IsDisabled) {
+							<ion-icon color="warning" name="archive"></ion-icon>
+						}
+						@if (!i.IsDisabled) {
+							<span>#</span>
+						}
+						{{ i.ItemId }}&nbsp;</a
+					>
+					<b>{{ i.ItemCode }}</b> {{ i.ItemName }}
+				</span>
+			</div>
+			<div class="col-id cell">
+				<b>{{ i.UoM }}</b>
+			</div>
+			@for (c of columns; track c) {
+				<div class="col-number cell" [ngClass]="{ bold: query.CompareName == c }">
+					@if (i[c + 'Compare']) {
+						<small>{{ i[c + 'CompareText'] }} ({{ i[c + 'ComparePercent'] }}%)</small>
+					}
+					{{ i[c + 'Text'] }}
+				</div>
+			}
 		</div>
-
-		<div class="col-name cell" [ngClass]="{ disabled: i.IsDisabled }">
-
-			<span [title]="i.ItemName">
-				<a (click)="nav('item/'+i.ItemId)" class="clickable">
-					<ion-icon color="warning" *ngIf="i.IsDisabled" name="archive"></ion-icon>
-					<span *ngIf="!i.IsDisabled">#</span>{{ i.ItemId }}&nbsp;</a
-				>
-				<b>{{ i.ItemCode }}</b> {{ i.ItemName }}
-			</span>
-		</div>
-		<div class="col-id cell">
-			<b>{{ i.UoM }}</b>
-		</div>
-
-		<div class="col-number cell" [ngClass]="{ bold: query.CompareName == c }" *ngFor="let c of columns">
-			<small *ngIf="i[c + 'Compare']">{{ i[c + 'CompareText'] }} ({{ i[c + 'ComparePercent'] }}%)</small>
-			{{ i[c + 'Text'] }}
-		</div>
-	</div>
+	}
 </section>
 
 <!-- <ion-infinite-scroll color="primary" threshold="20%" (ionInfinite)="loadData($event)" [disabled]="!pageConfig.infiniteScroll || pageConfig.isEndOfData">
-  <ion-infinite-scroll-content loadingSpinner="dots"></ion-infinite-scroll-content>
-</ion-infinite-scroll> -->
+    <ion-infinite-scroll-content loadingSpinner="dots"></ion-infinite-scroll-content>
+  </ion-infinite-scroll> -->

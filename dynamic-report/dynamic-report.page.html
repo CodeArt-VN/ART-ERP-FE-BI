@@ -6,14 +6,16 @@
 	<ion-refresher [disabled]="!pageConfig.refresher" slot="fixed" (ionRefresh)="refresh($event)">
 		<ion-refresher-content></ion-refresher-content>
 	</ion-refresher>
-	<ion-fab *ngIf="pageConfig.isShowFeature" [ngClass]="{'ion-hide-md-down': pageConfig.isSubActive}" class="feature no-print" vertical="bottom" horizontal="start" slot="fixed">
+	@if (pageConfig.isShowFeature) {
+	<ion-fab [ngClass]="{'ion-hide-md-down': pageConfig.isSubActive}" class="feature no-print" vertical="bottom" horizontal="start" slot="fixed">
 		<ion-list>
 			<ion-list-header>
 				<ion-label color="dark">{{'Groups' | translate}}</ion-label>
-				<ion-button title="{{'More...'| translate}}" size="small" *ngIf="pageConfig.canAdd" id="analyze-group-more" (click)="presentToolPopover($event)">
+				@if (pageConfig.canAdd) {
+				<ion-button title="{{'More...'| translate}}" size="small" id="analyze-group-more" (click)="presentToolPopover($event)">
 					<ion-icon color="dark" slot="icon-only" name="ellipsis-vertical"></ion-icon>
 				</ion-button>
-
+				}
 				<ion-popover #toolPopover [isOpen]="groupControl.showPopover" (didDismiss)="groupControl.showPopover = false" [dismissOnSelect]="true" [backdropDismiss]="true">
 					<ng-template>
 						<ion-content scroll-y="false">
@@ -26,7 +28,6 @@
 									<ion-icon color="dark" slot="icon-only" [name]="groupControl.showReorder? 'reorder-two': 'reorder-two-outline'" slot="start"></ion-icon>
 									<ion-text color="dark">{{ groupControl.showReorder ? 'Hide reorder' : 'Reorder' | translate}}</ion-text>
 								</ion-item>
-
 								<ion-item lines="none" [button]="true" [detail]="false">
 									<ion-icon color="warning" slot="icon-only" name="archive-outline" slot="start"></ion-icon>
 									<ion-text color="warning">{{'Archive' | translate}}</ion-text>
@@ -42,15 +43,18 @@
 				<!-- <ion-note slot="end">{{items.length}}</ion-note> -->
 			</ion-item>
 			<ion-reorder-group [disabled]="!groupControl.showReorder" (ionItemReorder)="handleReorder($any($event))">
-				<ion-item [color]="g.Id == groupControl.selectedGroup?.Id? 'primary': '' " [button]="true" *ngFor="let g of groupControl.groupList" (click)="onGroupChange(g)">
+				@for (g of groupControl.groupList; track g) {
+				<ion-item [color]="g.Id == groupControl.selectedGroup?.Id? 'primary': '' " [button]="true" (click)="onGroupChange(g)">
 					<ion-icon aria-hidden="true" [name]="g.Icon || 'layers'" color="medium" slot="start"></ion-icon>
 					<ion-label [title]="g.Id">{{g.Name | translate}}</ion-label>
 					<!-- <ion-note slot="end">8</ion-note> -->
 					<ion-reorder slot="end"></ion-reorder>
 				</ion-item>
+				}
 			</ion-reorder-group>
 		</ion-list>
 	</ion-fab>
+	}
 
 	<app-page-title class="ion-padding safe-max-width" [pageConfig]="pageConfig"></app-page-title>
 
@@ -80,7 +84,9 @@
 						<a class="bold">
 							<ion-text color="dark">{{i.Name}}</ion-text>
 						</a>
-						<div *ngIf="i.Remark">{{i.Remark}}</div>
+						@if (i.Remark) {
+						<div>{{i.Remark}}</div>
+						}
 					</div>
 				</ng-template>
 			</datatable-column>
