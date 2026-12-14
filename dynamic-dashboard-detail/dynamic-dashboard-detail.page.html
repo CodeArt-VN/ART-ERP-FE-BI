@@ -97,9 +97,9 @@
 	}
 
 	<div id="grid-layout" style="margin: auto; overflow: visible">
-		@if (items.length && pageConfig.showSpinner==false) {
+		@if (options && items.length && pageConfig.showSpinner == false) {
 		<gridster [options]="options">
-			@for (i of items; track i) {
+			@for (i of items; track i.Id + '-' + i.IDReport) {
 			<gridster-item [item]="i">
 				<app-report-chart
 					class="fullfill"

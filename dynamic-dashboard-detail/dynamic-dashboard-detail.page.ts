@@ -24,7 +24,7 @@ export class DynamicDashboardDetailPage extends PageBase {
 	@ViewChild('reportSearch') searchBar: IonSearchbar;
 	observer = null;
 	options: any;
-	items: Array<GridsterItemConfig>;
+	items: Array<GridsterItemConfig> = [];
 	isAddReportModalOpen = false;
 	groupList;
 	reportSearchKeyword = '';
@@ -182,6 +182,10 @@ export class DynamicDashboardDetailPage extends PageBase {
 				l.RowHeight = 190;
 			}
 		});
+		// Gridster v22 reads options() as a signal — never mount items before options exist.
+		if (!this.options) {
+			this.initGridOptionn();
+		}
 		this.ensureDashboardTimeFrameConfig();
 		if (this.item?.Id) {
 			this.dashboardDetailProvider
@@ -332,27 +336,33 @@ export class DynamicDashboardDetailPage extends PageBase {
 	setSegmentView(layout = null) {
 		// if (this.items.length == 0) return;
 
+		if (!this.options) {
+			this.initGridOptionn();
+		}
+
 		let l = layout;
 		let element = document.getElementById('grid-layout');
+		const layouts = this.item?.Config?.Layout;
 
 		if (l && element) {
 			element.style.width = 'calc(' + l.Value + 'px + 16px)';
-		} else if (!l && element && ((this.item?.Config?.Layout.length > 0 && !this.options?.draggable?.enabled) || !this.item?.Id)) {
+		} else if (!l && element && (((layouts?.length ?? 0) > 0 && !this.options?.draggable?.enabled) || !this.item?.Id)) {
 			//Get layout from item config layouts by #grid-layout width
 			element.style.width = '100%';
 			let width = element.offsetWidth;
 
-			let layouts = this.item.Config.Layout;
-			if (width < 576) {
-				l = layouts.find((x) => x.Code == 'xs');
-			} else if (width < 768) {
-				l = layouts.find((x) => x.Code == 'sm');
-			} else if (width < 992) {
-				l = layouts.find((x) => x.Code == 'md');
-			} else if (width < 1200) {
-				l = layouts.find((x) => x.Code == 'lg');
-			} else {
-				l = layouts.find((x) => x.Code == 'xl');
+			if (layouts?.length) {
+				if (width < 576) {
+					l = layouts.find((x) => x.Code == 'xs');
+				} else if (width < 768) {
+					l = layouts.find((x) => x.Code == 'sm');
+				} else if (width < 992) {
+					l = layouts.find((x) => x.Code == 'md');
+				} else if (width < 1200) {
+					l = layouts.find((x) => x.Code == 'lg');
+				} else {
+					l = layouts.find((x) => x.Code == 'xl');
+				}
 			}
 		}
 		console.log(layout, l);
@@ -363,10 +373,6 @@ export class DynamicDashboardDetailPage extends PageBase {
 
 		if (!this.segmentView || this.segmentView.Code != l.Code) {
 			this.segmentView = l;
-
-			if (!this.options) {
-				this.initGridOptionn();
-			}
 
 			this.options.fixedRowHeight = l.RowHeight;
 			this.options.minCols = l.Cols;
