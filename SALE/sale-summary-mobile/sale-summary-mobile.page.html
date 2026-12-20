@@ -48,7 +48,7 @@
                   <div class="row">
                     <div class="col2 cell">Thời gian:</div>
                     <div class="col3 cell">
-                      <small>{{reportQuery.fromDate | date:'dd/MM/yy'}} - {{reportQuery.toDate | date:'dd/MM/yy'}}</small>
+                      <small>{{reportQuery.fromDate | erpDate:'dd/MM/yy'}} - {{reportQuery.toDate | erpDate:'dd/MM/yy'}}</small>
                     </div>
                   </div>
                   <div class="row">
@@ -96,7 +96,7 @@
 										<div class="row">
 											<div class="col2 cell">{{'Time' | translate}}:</div>
 											<div class="col3 cell">
-												<small>{{reportQuery.fromDate | date:'dd/MM/yy'}} - {{reportQuery.toDate | date:'dd/MM/yy'}}</small>
+												<small>{{reportQuery.fromDate | erpDate:'dd/MM/yy'}} - {{reportQuery.toDate | erpDate:'dd/MM/yy'}}</small>
 											</div>
 										</div>
 										<div class="row">

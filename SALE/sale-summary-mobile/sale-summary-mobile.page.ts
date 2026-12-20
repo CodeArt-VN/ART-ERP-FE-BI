@@ -507,8 +507,8 @@ export class SaleSummaryMobilePage extends PageBase {
 		// }
 		// return lib.dateFormatFriendly(record.CreatedDate);
 		// return {
-		//   CreatedTimeText: record.CreatedDate ? lib.dateFormat(record.CreatedDate, 'hh:MM') : '',
-		//   CreatedDateText: record.CreatedDate ? lib.dateFormat(record.CreatedDate, 'dd/mm/yy') : ''
+		//   CreatedTimeText: record.CreatedDate ? lib.formatDisplayTime(record.CreatedDate) : '',
+		//   CreatedDateText: record.CreatedDate ? lib.formatDisplayDate(record.CreatedDate) : ''
 		// }
 	}
 }

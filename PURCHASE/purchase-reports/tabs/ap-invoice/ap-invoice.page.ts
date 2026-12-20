@@ -30,7 +30,7 @@ export class ApInvoicePage extends PageBase {
 		public rpt: ReportService
 	) {
 		super();
-		this.today = lib.dateFormat(new Date(), 'hh:MM dd/mm/yyyy');
+		this.today = lib.formatDisplayDateTime(new Date());
 
 		this.pageConfig.subscribeReport = this.rpt.Tracking().subscribe((data) => {
 			this.reportQuery = {
@@ -143,7 +143,7 @@ export class ApInvoicePage extends PageBase {
 					// SellerTaxCode: r.SellerTaxCode,
 					SellerName: r.SellerName,
 					InvoiceNo: r.InvoiceNo,
-					InvoiceDateText: lib.dateFormat(r.InvoiceDate, 'dd/mm/yyyy'),
+					InvoiceDateText: lib.formatDisplayDate(r.InvoiceDate),
 					TotalDiscount: lib.currencyFormat(r.TotalDiscount),
 					TotalBeforeDiscount: lib.currencyFormat(r.TotalBeforeDiscount),
 					Tax: lib.currencyFormat(r.Tax),

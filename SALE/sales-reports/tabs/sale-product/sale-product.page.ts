@@ -32,7 +32,7 @@ export class SaleProductPage extends PageBase {
 		public rpt: ReportService
 	) {
 		super();
-		this.today = lib.dateFormat(new Date(), 'hh:MM dd/mm/yyyy');
+		this.today = lib.formatDisplayDateTime(new Date());
 		this.charts = {
 			chartName: { IsLoading: true, IsNoData: false, Chart: null },
 		};

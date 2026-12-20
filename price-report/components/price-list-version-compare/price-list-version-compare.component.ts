@@ -80,7 +80,7 @@ export class PriceListVersionCompareComponent extends PageBase {
 
 		for (let i = 0; i < this.items.length; i++) {
 			const element = this.items[i];
-			lib.dateFormat(element.Date, 'dd/mm/yyyy');
+			lib.formatDisplayDate(element.Date);
 		}
 		super.loadedData(event);
 	}

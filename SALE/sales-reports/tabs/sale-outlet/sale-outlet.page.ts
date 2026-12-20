@@ -30,7 +30,7 @@ export class SaleOutletPage extends PageBase {
 		public rpt: ReportService
 	) {
 		super();
-		this.today = lib.dateFormat(new Date(), 'hh:MM dd/mm/yyyy');
+		this.today = lib.formatDisplayDateTime(new Date());
 
 		this.pageConfig.subscribeReport = this.rpt.Tracking().subscribe((data) => {
 			console.log('subscribeReport');

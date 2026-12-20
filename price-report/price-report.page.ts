@@ -187,7 +187,7 @@ export class PriceReportPage extends PageBase {
 				this.priceListVersionProvider.read({ IDPriceList: this.item.Id }).then((resp) => {
 					this.priceVersionList = resp['data'];
 					this.priceVersionList.forEach((i) => {
-						i.AppliedDateText = lib.dateFormat(i.AppliedDate, 'hh:MM dd/mm/yyyy');
+						i.AppliedDateText = lib.formatDisplayDateTime(i.AppliedDate);
 						i.CompareName = this.item.Name + ' - ' + i.Name;
 					});
 					this.priceVersionList.unshift({
