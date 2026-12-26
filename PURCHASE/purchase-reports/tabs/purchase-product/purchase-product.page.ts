@@ -1,6 +1,6 @@
 import { PURCHASE_OrderService } from 'src/app/pages/PURCHASE/.services/purchase-order.service';
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, NavController } from '@ionic/angular/lazy';
+import { ActionSheetController, AlertController, LoadingController, NavController } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { ReportService } from 'src/app/services/custom/report.service';

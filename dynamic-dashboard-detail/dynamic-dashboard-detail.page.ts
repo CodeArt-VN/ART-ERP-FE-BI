@@ -1,13 +1,13 @@
 import { ChangeDetectorRef, Component, Type, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular/lazy';
+import { AlertController, LoadingController, ModalController, NavController, PopoverController } from '@ionic/angular';
 import { BIReport } from 'src/app/interfaces/options-interface';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
 import { ReportService } from 'src/app/services/custom/report.service';
 
 import { ActivatedRoute } from '@angular/router';
-import { IonSearchbar } from '@ionic/angular/lazy';
+import { IonSearchbar } from '@ionic/angular';
 import { DisplayGrid, GridType, GridsterItemConfig } from 'angular-gridster2';
 import { dog } from 'src/environments/environment';
 import { BI_DashboardDetailProvider, BI_DashboardProvider, SYS_FormProvider } from 'src/app/services/static/services.service';

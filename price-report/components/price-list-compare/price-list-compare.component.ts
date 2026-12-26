@@ -2,7 +2,7 @@ import { Component, ChangeDetectorRef, Input, Output, EventEmitter, ChangeDetect
 import { WMS_PriceListService } from 'src/app/pages/WMS/.services/wms-price-list.service';
 import { FormBuilder, FormGroup, Validators, FormControl, FormArray } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, LoadingController, PopoverController, NavController } from '@ionic/angular/lazy';
+import { AlertController, LoadingController, PopoverController, NavController } from '@ionic/angular';
 import { PageBase } from 'src/app/page-base';
 import { CommonService } from 'src/app/services/core/common.service';
 import { EnvService } from 'src/app/services/core/env.service';

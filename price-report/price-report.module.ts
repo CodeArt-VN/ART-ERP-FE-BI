@@ -1,4 +1,4 @@
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,7 +11,7 @@ import { PriceReportComponentsModule } from './components/price-report-component
 	imports: [
 		CommonModule,
 		FormsModule,
-		IonicModule,
+		IonicStandaloneModule,
 		ReactiveFormsModule,
 		PriceReportComponentsModule,
 		ShareModule,

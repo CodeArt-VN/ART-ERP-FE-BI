@@ -1,4 +1,4 @@
-import { IonicModule } from '@ionic/angular/lazy';
+import { IonicStandaloneModule } from '@app/ionic-standalone';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +10,7 @@ import { PipesModule } from 'src/app/pipes/pipes.module';
 
 @NgModule({
 	imports: [
-		IonicModule,
+		IonicStandaloneModule,
 		CommonModule,
 		FormsModule,
 		ReactiveFormsModule,

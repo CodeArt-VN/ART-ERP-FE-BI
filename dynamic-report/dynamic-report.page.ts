@@ -1,5 +1,5 @@
 import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { NavController, ModalController, AlertController, LoadingController, PopoverController, ItemReorderEventDetail } from '@ionic/angular/lazy';
+import { NavController, ModalController, AlertController, LoadingController, PopoverController, ItemReorderEventDetail } from '@ionic/angular';
 import { EnvService } from 'src/app/services/core/env.service';
 import { PageBase } from 'src/app/page-base';
 import { BI_ReportProvider, BRA_BranchProvider, SYS_FormProvider, WMS_ZoneProvider } from 'src/app/services/static/services.service';

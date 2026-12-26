@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, NavController, NavParams, PopoverController } from '@ionic/angular/lazy';
+import { ActionSheetController, AlertController, LoadingController, NavController, NavParams, PopoverController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { PageBase } from 'src/app/page-base';
 import { EnvService } from 'src/app/services/core/env.service';
